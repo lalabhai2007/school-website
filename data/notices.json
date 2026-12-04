@@ -1,34 +1,36 @@
-[
-  {
-    "id": "N-2026-01",
-    "title": "Pre-Board Examination Schedule (Grades X & XII)",
-    "category": "Exams",
-    "date": "December 10, 2026",
-    "summary": "Practical assessments commence Dec 15; theory papers begin Jan 4, 2027.",
-    "body": "All students of Grades X and XII are advised to collect their signed hall tickets from the Examination Cell by December 12. Practical laboratory assessments will be held in two shifts starting December 15, followed by full-syllabus theory examinations from January 4, 2027."
-  },
-  {
-    "id": "N-2026-02",
-    "title": "Annual Cultural & Science Fest 'Aavishkar 2026'",
-    "category": "Events",
-    "date": "December 05, 2026",
-    "summary": "Inter-house robotics, classical music, and debate registrations open until Dec 14.",
-    "body": "Parents and guardians are cordially invited to Aavishkar 2026 on December 20 at the Main Auditorium. Student participants must submit their project abstracts and house registrations to their respective House Captains by December 14."
-  },
-  {
-    "id": "N-2026-03",
-    "title": "Winter Vacation & Campus Reopening Dates",
-    "category": "Holidays",
-    "date": "December 01, 2026",
-    "summary": "Winter break runs from December 24, 2026 to January 3, 2027.",
-    "body": "The school will remain closed for Winter Vacation from December 24, 2026 through January 3, 2027. Regular classes for Grades Nursery to IX and XI will resume on Monday, January 4, 2027 at 8:15 AM sharp. Administrative offices will remain open from 10:00 AM to 2:00 PM on working days."
-  },
-  {
-    "id": "N-2026-04",
-    "title": "Parent-Teacher Interaction (Term II Progress Review)",
-    "category": "Events",
-    "date": "November 26, 2026",
-    "summary": "Slot-wise interaction scheduled for Grades I–IX on Saturday, Dec 12.",
-    "body": "To review mid-term academic progress and co-curricular portfolios, parents of Grades I to IX are requested to attend the PTM on Saturday, December 12 between 9:00 AM and 12:30 PM according to the roll-number time slots shared via the parent portal."
-  }
-]
+{
+  "notices" : [
+    {
+      "id": "N-2026-01",
+      "title": "Pre-Board Examination Schedule (Grades X & XII)",
+      "category": "Exams",
+      "date": "December 10, 2026",
+      "summary": "Practical assessments commence Dec 15; theory papers begin Jan 4, 2027.",
+      "body": "All students of Grades X and XII are advised to collect their signed hall tickets from the Examination Cell by December 12. Practical laboratory assessments will be held in two shifts starting December 15, followed by full-syllabus theory examinations from January 4, 2027."
+    },
+    {
+      "id": "N-2026-02",
+      "title": "Annual Cultural & Science Fest 'Aavishkar 2026'",
+      "category": "Events",
+      "date": "December 05, 2026",
+      "summary": "Inter-house robotics, classical music, and debate registrations open until Dec 14.",
+      "body": "Parents and guardians are cordially invited to Aavishkar 2026 on December 20 at the Main Auditorium. Student participants must submit their project abstracts and house registrations to their respective House Captains by December 14."
+    },
+    {
+      "id": "N-2026-03",
+      "title": "Winter Vacation & Campus Reopening Dates",
+      "category": "Holidays",
+      "date": "December 01, 2026",
+      "summary": "Winter break runs from December 24, 2026 to January 3, 2027.",
+      "body": "The school will remain closed for Winter Vacation from December 24, 2026 through January 3, 2027. Regular classes for Grades Nursery to IX and XI will resume on Monday, January 4, 2027 at 8:15 AM sharp. Administrative offices will remain open from 10:00 AM to 2:00 PM on working days."
+    },
+    {
+      "id": "N-2026-04",
+      "title": "Parent-Teacher Interaction (Term II Progress Review)",
+      "category": "Events",
+      "date": "November 26, 2026",
+      "summary": "Slot-wise interaction scheduled for Grades I–IX on Saturday, Dec 12.",
+      "body": "To review mid-term academic progress and co-curricular portfolios, parents of Grades I to IX are requested to attend the PTM on Saturday, December 12 between 9:00 AM and 12:30 PM according to the roll-number time slots shared via the parent portal."
+    }
+  ]
+}
