@@ -1,65 +1,67 @@
-[
-  {
-    "code": "DOC-01",
-    "title": "Copies of Affiliation / Upgradation Letter",
-    "description": "Official CBSE Senior Secondary affiliation certificate and valid extension approval letter.",
-    "updated": "April 2026",
-    "pdfUrl": ""
-  },
-  {
-    "code": "DOC-02",
-    "title": "Societies / Trust Registration Certificate",
-    "description": "Registered Trust Deed and Society Registration under the Societies Registration Act, 1860.",
-    "updated": "March 2026",
-    "pdfUrl": ""
-  },
-  {
-    "code": "DOC-03",
-    "title": "No Objection Certificate (NOC)",
-    "description": "State Education Department No Objection Certificate issued for Senior Secondary operations.",
-    "updated": "March 2026",
-    "pdfUrl": ""
-  },
-  {
-    "code": "DOC-04",
-    "title": "Recognition Certificate under RTE Act",
-    "description": "Valid Recognition Certificate issued under Section 18 of the Right to Education Act, 2009.",
-    "updated": "April 2026",
-    "pdfUrl": ""
-  },
-  {
-    "code": "DOC-05",
-    "title": "Valid Building Safety Certificate",
-    "description": "Structural stability and building safety clearance certified by the Executive Engineer, PWD.",
-    "updated": "June 2026",
-    "pdfUrl": ""
-  },
-  {
-    "code": "DOC-06",
-    "title": "Valid Fire Safety Certificate",
-    "description": "Annual Fire Prevention and Life Safety clearance issued by the Municipal Fire Department.",
-    "updated": "July 2026",
-    "pdfUrl": ""
-  },
-  {
-    "code": "DOC-07",
-    "title": "DEO Certificate for Affiliation / Upgradation",
-    "description": "Self-certification proforma verified and countersigned by the District Education Officer.",
-    "updated": "May 2026",
-    "pdfUrl": ""
-  },
-  {
-    "code": "DOC-08",
-    "title": "Valid Water, Health & Sanitation Certificates",
-    "description": "Safe drinking water potability test report and campus hygiene inspection certificate.",
-    "updated": "August 2026",
-    "pdfUrl": ""
-  },
-  {
-    "code": "DOC-09",
-    "title": "Annual Academic Calendar & Fee Structure",
-    "description": "Approved class-wise annual fee schedule, PTA executive list, and academic calendar 2026-27.",
-    "updated": "April 2026",
-    "pdfUrl": ""
-  }
-]
+{
+  "disclosures" : [
+    {
+      "code": "DOC-01",
+      "title": "Copies of Affiliation / Upgradation Letter",
+      "description": "Official CBSE Senior Secondary affiliation certificate and valid extension approval letter.",
+      "updated": "April 2026",
+      "pdfUrl": ""
+    },
+    {
+      "code": "DOC-02",
+      "title": "Societies / Trust Registration Certificate",
+      "description": "Registered Trust Deed and Society Registration under the Societies Registration Act, 1860.",
+      "updated": "March 2026",
+      "pdfUrl": ""
+    },
+    {
+      "code": "DOC-03",
+      "title": "No Objection Certificate (NOC)",
+      "description": "State Education Department No Objection Certificate issued for Senior Secondary operations.",
+      "updated": "March 2026",
+      "pdfUrl": ""
+    },
+    {
+      "code": "DOC-04",
+      "title": "Recognition Certificate under RTE Act",
+      "description": "Valid Recognition Certificate issued under Section 18 of the Right to Education Act, 2009.",
+      "updated": "April 2026",
+      "pdfUrl": ""
+    },
+    {
+      "code": "DOC-05",
+      "title": "Valid Building Safety Certificate",
+      "description": "Structural stability and building safety clearance certified by the Executive Engineer, PWD.",
+      "updated": "June 2026",
+      "pdfUrl": ""
+    },
+    {
+      "code": "DOC-06",
+      "title": "Valid Fire Safety Certificate",
+      "description": "Annual Fire Prevention and Life Safety clearance issued by the Municipal Fire Department.",
+      "updated": "July 2026",
+      "pdfUrl": ""
+    },
+    {
+      "code": "DOC-07",
+      "title": "DEO Certificate for Affiliation / Upgradation",
+      "description": "Self-certification proforma verified and countersigned by the District Education Officer.",
+      "updated": "May 2026",
+      "pdfUrl": ""
+    },
+    {
+      "code": "DOC-08",
+      "title": "Valid Water, Health & Sanitation Certificates",
+      "description": "Safe drinking water potability test report and campus hygiene inspection certificate.",
+      "updated": "August 2026",
+      "pdfUrl": ""
+    },
+    {
+      "code": "DOC-09",
+      "title": "Annual Academic Calendar & Fee Structure",
+      "description": "Approved class-wise annual fee schedule, PTA executive list, and academic calendar 2026-27.",
+      "updated": "April 2026",
+      "pdfUrl": ""
+    }
+  ]
+}
