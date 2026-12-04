@@ -1,5 +1,5 @@
 {
-  "notices" : [
+  "notices": [
     {
       "id": "N-2026-01",
       "title": "Pre-Board Examination Schedule (Grades X & XII)",
@@ -31,6 +31,14 @@
       "date": "November 26, 2026",
       "summary": "Slot-wise interaction scheduled for Grades I–IX on Saturday, Dec 12.",
       "body": "To review mid-term academic progress and co-curricular portfolios, parents of Grades I to IX are requested to attend the PTM on Saturday, December 12 between 9:00 AM and 12:30 PM according to the roll-number time slots shared via the parent portal."
+    },
+    {
+      "date": "December 04, 2026",
+      "id": "N- 2026-05",
+      "title": "Teacher's Training ",
+      "category": "Events",
+      "summary": "Teacher's Training Program is held at SSSAS, all teachers are cordially invited to attend",
+      "body": "................................................................................................."
     }
   ]
 }
