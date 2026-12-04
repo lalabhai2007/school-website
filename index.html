@@ -651,8 +651,14 @@
           fetch('./data/gallery.json')
         ]);
 
-        if (noticesRes.ok) NOTICES = await noticesRes.json();
-        if (disclosuresRes.ok) DISCLOSURES = await disclosuresRes.json();
+        if (noticesRes.ok) {
+          const noticesData = await noticesRes.json();
+          NOTICES = Array.isArray(noticesData)? noticesData : (noticesData.notices || []);
+        }
+        if (disclosuresRes.ok) {
+          const disclosuresData = await disclosuresRes.json();
+          DISCLOSURES = Array.isArray(disclosuresData)? disclosuresData : (disclosuresData.disclosures || []);
+        }
         if (galleryRes.ok) {
           const galleryData = await galleryRes.json();
           EVENT_ALBUMS = galleryData.albums || [];
@@ -661,12 +667,6 @@
       } catch (err) {
         console.error('Error loading JSON data:', err);
       }
-
-      renderNotices('All');
-      renderDisclosures();
-      renderEventWidgets();
-      renderVideos();
-    }
 
     // ==================== TAB NAVIGATION ====================
     function switchTab(tabId) {
