@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>St. Xavier's Global Academy | Nurturing Excellence & Character</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            navy: {
+              50: '#f0f4f9',
+              100: '#dce5f2',
+              200: '#bccce6',
+              700: '#1e3a6e',
+              800: '#152b54',
+              900: '#0d1d3b',
+              950: '#081226',
+            },
+            gold: {
+              300: '#f5d076',
+              400: '#eab945',
+              500: '#d49b27',
+              600: '#b57e18',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom subtle animations and scrollbar polish */
+    .tab-panel {
+      animation: fadeSlideIn 0.35s ease-out forwards;
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .nav-link-active {
+      color: #d49b27;
+      position: relative;
+    }
+    .nav-link-active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 100%;
+      height: 2.5px;
+      background-color: #d49b27;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-gold-400 selection:text-navy-950 flex flex-col min-h-screen">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-navy-950 text-slate-300 text-xs py-2 px-4 border-b border-navy-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-4">
+        <span><i class="fa-solid fa-phone text-gold-400 mr-1.5"></i> +91 (674) 258-9410 / 98610-44210</span>
+        <span class="hidden sm:inline"><i class="fa-solid fa-envelope text-gold-400 mr-1.5"></i> admissions@stxaviersglobal.edu.in</span>
+        <span class="hidden md:inline"><i class="fa-solid fa-award text-gold-400 mr-1.5"></i> CBSE Affiliation No: 1530482 | School Code: 15892</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 bg-gold-500/20 text-gold-300 px-2.5 py-0.5 rounded-full font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse"></span> Admissions Open 2026–27
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <!-- School Brand -->
+        <button onclick="switchTab('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-navy-900 to-navy-700 flex items-center justify-center text-gold-400 shadow-md group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-graduation-cap text-2xl"></i>
+          </div>
+          <div>
+            <span class="block font-serif font-bold text-lg sm:text-xl text-navy-900 leading-tight tracking-tight">St. Xavier's Global Academy</span>
+            <span class="block text-[11px] font-semibold uppercase tracking-widest text-gold-600">Wisdom • Integrity • Excellence</span>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Tabs -->
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Main Navigation">
+          <button onclick="switchTab('home')" data-tab="home" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-navy-900 hover:text-gold-600 transition-colors">HOME</button>
+          <button onclick="switchTab('about')" data-tab="about" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-navy-900 hover:text-gold-600 transition-colors">ABOUT SCHOOL</button>
+          <button onclick="switchTab('disclosures')" data-tab="disclosures" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-navy-900 hover:text-gold-600 transition-colors">MANDATORY DISCLOSURES</button>
+          <button onclick="switchTab('admissions')" data-tab="admissions" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-navy-900 hover:text-gold-600 transition-colors">ADMISSIONS</button>
+          <button onclick="switchTab('gallery')" data-tab="gallery" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-navy-900 hover:text-gold-600 transition-colors">GALLERY</button>
+        </nav>
+
+        <!-- Desktop CTA & Mobile Menu Toggle -->
+        <div class="flex items-center gap-3">
+          <button onclick="switchTab('admissions')" class="hidden sm:inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all">
+            <span>Apply Online</span>
+            <i class="fa-solid fa-arrow-right text-gold-400"></i>
+          </button>
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl text-navy-900 hover:bg-slate-100 focus:outline-none" aria-label="Toggle Menu">
+            <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-2 pb-5 space-y-1 shadow-lg">
+      <button onclick="switchTab('home'); toggleMobileMenu()" data-tab="home" class="mobile-nav-btn block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-navy-900 hover:bg-navy-50">HOME</button>
+      <button onclick="switchTab('about'); toggleMobileMenu()" data-tab="about" class="mobile-nav-btn block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-navy-900 hover:bg-navy-50">ABOUT SCHOOL</button>
+      <button onclick="switchTab('disclosures'); toggleMobileMenu()" data-tab="disclosures" class="mobile-nav-btn block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-navy-900 hover:bg-navy-50">MANDATORY DISCLOSURES</button>
+      <button onclick="switchTab('admissions'); toggleMobileMenu()" data-tab="admissions" class="mobile-nav-btn block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-navy-900 hover:bg-navy-50">ADMISSIONS</button>
+      <button onclick="switchTab('gallery'); toggleMobileMenu()" data-tab="gallery" class="mobile-nav-btn block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-navy-900 hover:bg-navy-50">GALLERY</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-grow">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: HOME                                                         -->
+    <!-- =================================================================== -->
+    <section id="tab-home" class="tab-panel">
+      <!-- Home Hero Section -->
+      <div class="relative bg-navy-950 text-white overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1920&q=80"
+          onerror="this.src='https://placehold.co/1920x800/0d1d3b/eab945?text=St.+Xavier%27s+Global+Academy'"
+          alt="St. Xavier's Global Academy Campus"
+          class="absolute inset-0 w-full h-full object-cover opacity-30"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-900/90 to-navy-900/60"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
+          <div class="max-w-3xl">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/20 border border-gold-400/30 text-gold-300 text-xs font-semibold tracking-wide uppercase mb-5">
+              <i class="fa-solid fa-star text-gold-400"></i> Ranked #1 Holistic K–12 Campus in the Region
+            </span>
+            <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white mb-5">
+              Inspiring Curious Minds to Lead Tomorrow's World
+            </h1>
+            <p class="text-base sm:text-lg text-slate-200 leading-relaxed mb-8 max-w-2xl">
+              At St. Xavier's Global Academy, we blend rigorous academic inquiry, ethical values, robotics & arts integration, and personalized mentorship to nurture confident global citizens from Kindergarten through Grade XII.
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <button onclick="switchTab('admissions')" class="px-6 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm shadow-lg shadow-gold-500/20 transition-all flex items-center gap-2">
+                <span>Apply for Admission 2026–27</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+              <button onclick="switchTab('about')" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/25 text-white font-semibold text-sm transition-all flex items-center gap-2">
+                <i class="fa-solid fa-building-columns text-gold-400"></i>
+                <span>Explore Our Campus</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key School Statistics Strip -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-10">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-100 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-navy-50 text-navy-800 flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-trophy text-gold-600"></i>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-navy-900">100%</div>
+              <div class="text-xs sm:text-sm font-medium text-slate-500">Board Exam Pass Rate</div>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-100 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-navy-50 text-navy-800 flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-landmark text-gold-600"></i>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-navy-900">28+ Yrs</div>
+              <div class="text-xs sm:text-sm font-medium text-slate-500">Academic Legacy</div>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-100 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-navy-50 text-navy-800 flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-users text-gold-600"></i>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-navy-900">15 : 1</div>
+              <div class="text-xs sm:text-sm font-medium text-slate-500">Student–Teacher Ratio</div>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-100 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-navy-50 text-navy-800 flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-microscope text-gold-600"></i>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-navy-900">18 Acres</div>
+              <div class="text-xs sm:text-sm font-medium text-slate-500">Green Smart Campus</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notice Board & Principal's Desk Section -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Live Notice Board & Circulars (7 columns) -->
+          <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-navy-900 px-6 py-5 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center">
+                  <i class="fa-solid fa-bullhorn"></i>
+                </div>
+                <div>
+                  <h2 class="text-lg font-bold text-white">School Notice Board & Circulars</h2>
+                  <p class="text-xs text-slate-300">Click any notice to read full circular details</p>
+                </div>
+              </div>
+              <!-- Filter Pills -->
+              <div class="flex flex-wrap gap-1.5" id="notice-filters">
+                <button onclick="filterNotices('All')" class="notice-filter-btn active px-3 py-1 rounded-lg text-xs font-semibold bg-gold-500 text-navy-950 transition-colors">All</button>
+                <button onclick="filterNotices('Exams')" class="notice-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-navy-800 text-slate-200 hover:bg-navy-700 transition-colors">Exams</button>
+                <button onclick="filterNotices('Events')" class="notice-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-navy-800 text-slate-200 hover:bg-navy-700 transition-colors">Events</button>
+                <button onclick="filterNotices('Holidays')" class="notice-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-navy-800 text-slate-200 hover:bg-navy-700 transition-colors">Holidays</button>
+              </div>
+            </div>
+
+            <div id="notices-list" class="divide-y divide-slate-100 max-h-[430px] overflow-y-auto">
+              <!-- Populated dynamically via JS -->
+            </div>
+
+            <div class="bg-slate-50 px-6 py-3.5 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+              <span>Updated regularly by Academic Office</span>
+              <button onclick="switchTab('disclosures')" class="text-navy-800 font-semibold hover:text-gold-600 flex items-center gap-1">
+                <span>View Official Academic Calendar</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Principal's Message & Upcoming Events (5 columns) -->
+          <div class="lg:col-span-5 space-y-6">
+            <!-- Principal Card -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+              <div class="flex items-center gap-4 mb-4">
+                <img
+                  src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80"
+                  onerror="this.src='https://placehold.co/150x150/152b54/eab945?text=Principal'"
+                  alt="Dr. Meenakshi Deshmukh"
+                  class="w-16 h-16 rounded-2xl object-cover border-2 border-gold-400"
+                />
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">From the Principal's Desk</span>
+                  <h3 class="font-serif text-lg font-bold text-navy-900">Dr. Meenakshi Deshmukh</h3>
+                  <p class="text-xs text-slate-500">Ph.D. (Education), M.Sc., B.Ed. • National Teacher Awardee</p>
+                </div>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed italic mb-4">
+                "True education does not merely fill a vessel; it kindles a lifelong flame of curiosity, empathy, and resilience. At St. Xavier's Global Academy, every child is encouraged to question boldly, collaborate kindly, and discover their unique gifts."
+              </p>
+              <button onclick="switchTab('about')" class="text-xs font-bold text-navy-900 hover:text-gold-600 inline-flex items-center gap-1.5">
+                <span>Read Full Message & School Philosophy</span>
+                <i class="fa-solid fa-chevron-right text-[10px]"></i>
+              </button>
+            </div>
+
+            <!-- Upcoming Events Widget -->
+            <div class="bg-gradient-to-br from-navy-900 to-navy-800 rounded-2xl p-6 text-white shadow-md">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-bold text-base flex items-center gap-2">
+                  <i class="fa-regular fa-calendar-check text-gold-400"></i>
+                  <span>Upcoming Campus Events</span>
+                </h3>
+                <button onclick="switchTab('gallery')" class="text-xs text-gold-300 hover:underline">Past Events &rarr;</button>
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-center gap-3.5 bg-white/10 rounded-xl p-3">
+                  <div class="bg-gold-500 text-navy-950 rounded-lg px-2.5 py-1.5 text-center shrink-0">
+                    <div class="text-[10px] font-extrabold uppercase">DEC</div>
+                    <div class="text-base font-black leading-none">18</div>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-semibold text-white">Inter-School Robotics & AI Conclave</h4>
+                    <p class="text-xs text-slate-300">Main Auditorium • 9:30 AM onwards</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3.5 bg-white/10 rounded-xl p-3">
+                  <div class="bg-gold-500 text-navy-950 rounded-lg px-2.5 py-1.5 text-center shrink-0">
+                    <div class="text-[10px] font-extrabold uppercase">JAN</div>
+                    <div class="text-base font-black leading-none">12</div>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-semibold text-white">Annual Athletic & Sports Championship</h4>
+                    <p class="text-xs text-slate-300">Olympic Track Ground • 8:00 AM</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3.5 bg-white/10 rounded-xl p-3">
+                  <div class="bg-gold-500 text-navy-950 rounded-lg px-2.5 py-1.5 text-center shrink-0">
+                    <div class="text-[10px] font-extrabold uppercase">JAN</div>
+                    <div class="text-base font-black leading-none">26</div>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-semibold text-white">78th Republic Day Parade & Cultural Gala</h4>
+                    <p class="text-xs text-slate-300">Central Quadrangle • 7:45 AM</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Academic Wings Overview -->
+      <div class="bg-white border-t border-slate-200 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-gold-600">NEP 2020 Aligned Curriculum</span>
+            <h2 class="font-serif text-3xl font-bold text-navy-900 mt-1 mb-3">Academic Wings & Learning Stages</h2>
+            <p class="text-sm text-slate-600">A structured developmental pathway designed to cultivate foundational literacy, critical reasoning, and career readiness.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="rounded-2xl border border-slate-200 p-7 hover:shadow-lg transition-shadow bg-slate-50/60">
+              <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-5">
+                <i class="fa-solid fa-shapes"></i>
+              </div>
+              <span class="text-xs font-bold text-gold-600 uppercase">Nursery to Grade V</span>
+              <h3 class="text-xl font-bold text-navy-900 mt-1 mb-2">Foundational & Primary Wing</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">Activity-based Montessori and experiential learning focusing on phonics, numeracy, storytelling, music, and joyful discovery in air-conditioned smart studios.</p>
+              <ul class="text-xs text-slate-600 space-y-1.5 font-medium">
+                <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>No-Bag Days & Experiential STEM Kits</li>
+                <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Dedicated Mother-Teacher Mentorship</li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 p-7 hover:shadow-lg transition-shadow bg-slate-50/60">
+              <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl mb-5">
+                <i class="fa-solid fa-compass-drafting"></i>
+              </div>
+              <span class="text-xs font-bold text-gold-600 uppercase">Grades VI to VIII</span>
+              <h3 class="text-xl font-bold text-navy-900 mt-1 mb-2">Middle School Wing</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">Transition to analytical and project-based inquiry with coding, robotics, foreign languages, public speaking, and Olympiad preparation.</p>
+              <ul class="text-xs text-slate-600 space-y-1.5 font-medium">
+                <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Atal Tinkering & Robotics Lab Access</li>
+                <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Student Council & House Leadership</li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 p-7 hover:shadow-lg transition-shadow bg-slate-50/60">
+              <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl mb-5">
+                <i class="fa-solid fa-atom"></i>
+              </div>
+              <span class="text-xs font-bold text-gold-600 uppercase">Grades IX to XII</span>
+              <h3 class="text-xl font-bold text-navy-900 mt-1 mb-2">Senior Secondary Wing</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">Specialized Science (PCM/PCB), Commerce, and Humanities streams with integrated career counseling, research internships, and competitive exam guidance.</p>
+              <ul class="text-xs text-slate-600 space-y-1.5 font-medium">
+                <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>Advanced Physics, Chemistry & Biotech Labs</li>
+                <li><i class="fa-solid fa-check text-emerald-600 mr-2"></i>University Placement & Portfolio Cell</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: ABOUT SCHOOL                                                 -->
+    <!-- =================================================================== -->
+    <section id="tab-about" class="tab-panel hidden">
+      <!-- About Hero Section -->
+      <div class="relative bg-navy-900 text-white overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1920&q=80"
+          onerror="this.src='https://placehold.co/1920x600/152b54/eab945?text=About+Our+Institution'"
+          alt="School Heritage Building"
+          class="absolute inset-0 w-full h-full object-cover opacity-25"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-900/90 to-navy-800/75"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+          <span class="inline-block px-3 py-1 rounded-full bg-gold-500/20 text-gold-300 text-xs font-bold uppercase tracking-wider mb-3">Our Legacy & Ethos</span>
+          <h1 class="font-serif text-3xl sm:text-5xl font-bold text-white mb-4">About St. Xavier's Global Academy</h1>
+          <p class="text-slate-200 text-base sm:text-lg max-w-2xl leading-relaxed">
+            Founded in 1998 by the Xavier Educational & Charitable Trust, our institution stands as a beacon of academic rigor, moral integrity, and holistic student development.
+          </p>
+        </div>
+      </div>
+
+      <!-- History & Vision/Mission -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-gold-600">28 Years of Educational Distinction</span>
+            <h2 class="font-serif text-3xl font-bold text-navy-900 mt-1 mb-4">A Tradition of Excellence, A Vision for the Future</h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
+              What began in 1998 with 140 students and 12 dedicated educators has blossomed into an 18-acre premier co-educational CBSE senior secondary campus serving over 2,400 learners. Over the past three decades, our alumni have earned placements at IITs, AIIMS, Ivy League universities, and civil services across the globe.
+            </p>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+              Our pedagogical framework harmonizes India's timeless cultural values with modern STEM innovation, environmental stewardship, performing arts, and athletic sportsmanship.
+            </p>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-white p-4 rounded-xl border border-slate-200">
+                <div class="text-gold-600 font-bold text-lg mb-1"><i class="fa-solid fa-eye mr-1.5"></i>Our Vision</div>
+                <p class="text-xs text-slate-600 leading-relaxed">To empower compassionate, ethical, and innovative thinkers who contribute meaningfully to a sustainable global society.</p>
+              </div>
+              <div class="bg-white p-4 rounded-xl border border-slate-200">
+                <div class="text-navy-800 font-bold text-lg mb-1"><i class="fa-solid fa-bullseye mr-1.5 text-gold-600"></i>Our Mission</div>
+                <p class="text-xs text-slate-600 leading-relaxed">To provide an inclusive, joyful, and intellectually stimulating environment that nurtures every child's academic and creative potential.</p>
+              </div>
+            </div>
+          </div>
+          <div class="relative">
+            <img
+              src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=80"
+              onerror="this.src='https://placehold.co/800x600/1e3a6e/ffffff?text=Interactive+Classroom'"
+              alt="Students in Modern Classroom"
+              class="rounded-2xl shadow-xl w-full h-[380px] object-cover"
+            />
+            <div class="absolute -bottom-5 -left-5 bg-navy-900 text-white p-5 rounded-2xl shadow-lg hidden sm:block max-w-xs">
+              <p class="font-serif text-lg font-bold text-gold-400">"Excellence is a Habit"</p>
+              <p class="text-xs text-slate-300 mt-1">Recognized with the Green School Platinum Rating & National STEM Innovation Award.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Campus Infrastructure & Facilities -->
+        <div class="pt-8 border-t border-slate-200">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-bold uppercase tracking-widest text-gold-600">World-Class Infrastructure</span>
+            <h2 class="font-serif text-3xl font-bold text-navy-900 mt-1">Campus Facilities & Learning Spaces</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x400/152b54/eab945?text=Robotics+Lab'" alt="Robotics Lab" class="w-full h-44 object-cover" />
+              <div class="p-5">
+                <h3 class="font-bold text-navy-900 mb-1.5">AI & Robotics Innovation Lab</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Equipped with 3D printers, Arduino/Raspberry Pi kits, IoT sensors, and dedicated coding workstations.</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x400/152b54/eab945?text=Digital+Library'" alt="Digital Library" class="w-full h-44 object-cover" />
+              <div class="p-5">
+                <h3 class="font-bold text-navy-900 mb-1.5">Knowledge Resource Library</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Over 28,000 print volumes, international periodicals, e-journal terminals, and quiet reading lounges.</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x400/152b54/eab945?text=Sports+Complex'" alt="Sports Complex" class="w-full h-44 object-cover" />
+              <div class="p-5">
+                <h3 class="font-bold text-navy-900 mb-1.5">Olympic Sports Arena</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">400m synthetic athletics track, FIFA-grade football turf, indoor basketball/badminton courts, and swimming pool.</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/600x400/152b54/eab945?text=Auditorium'" alt="Auditorium and Arts" class="w-full h-44 object-cover" />
+              <div class="p-5">
+                <h3 class="font-bold text-navy-900 mb-1.5">Performing Arts & Auditorium</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">850-seater acoustic auditorium alongside dedicated classical music, dance, fine arts, and pottery studios.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leadership Team -->
+        <div class="mt-16 pt-12 border-t border-slate-200">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Academic Governance</span>
+            <h2 class="font-serif text-3xl font-bold text-navy-900 mt-1">School Leadership Team</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm">
+              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=300&q=80" onerror="this.src='https://placehold.co/200x200/152b54/eab945?text=Chairman'" alt="Chairman" class="w-24 h-24 rounded-full object-cover mx-auto mb-4 border-2 border-gold-400" />
+              <h3 class="font-bold text-navy-900 text-lg">Mr. Raghavendra Nanda</h3>
+              <p class="text-xs font-semibold text-gold-600 uppercase tracking-wide mb-2">Chairman, Xavier Educational Trust</p>
+              <p class="text-xs text-slate-600">Former IAS Officer & Educationist committed to accessible, value-driven modern schooling.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80" onerror="this.src='https://placehold.co/200x200/152b54/eab945?text=Principal'" alt="Principal" class="w-24 h-24 rounded-full object-cover mx-auto mb-4 border-2 border-gold-400" />
+              <h3 class="font-bold text-navy-900 text-lg">Dr. Meenakshi Deshmukh</h3>
+              <p class="text-xs font-semibold text-gold-600 uppercase tracking-wide mb-2">Principal & Academic Head</p>
+              <p class="text-xs text-slate-600">24+ years in K–12 leadership, curriculum design, and CBSE teacher training programs.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm">
+              <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=300&q=80" onerror="this.src='https://placehold.co/200x200/152b54/eab945?text=Vice+Principal'" alt="Vice Principal" class="w-24 h-24 rounded-full object-cover mx-auto mb-4 border-2 border-gold-400" />
+              <h3 class="font-bold text-navy-900 text-lg">Prof. Siddharth Kulkarni</h3>
+              <p class="text-xs font-semibold text-gold-600 uppercase tracking-wide mb-2">Vice Principal (Senior Wing)</p>
+              <p class="text-xs text-slate-600">Gold Medalist in Physics, spearheading STEM research, Olympiads, and student counseling.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: MANDATORY DISCLOSURES                                        -->
+    <!-- =================================================================== -->
+    <section id="tab-disclosures" class="tab-panel hidden">
+      <!-- Mandatory Disclosures Hero Section -->
+      <div class="relative bg-navy-950 text-white overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1920&q=80"
+          onerror="this.src='https://placehold.co/1920x600/0d1d3b/eab945?text=Mandatory+Public+Disclosures'"
+          alt="Official Compliance Documents"
+          class="absolute inset-0 w-full h-full object-cover opacity-20"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-900/95 to-navy-800/80"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/20 text-gold-300 text-xs font-bold uppercase tracking-wider mb-3">
+            <i class="fa-solid fa-shield-halved"></i> CBSE Appendix IX Compliance
+          </span>
+          <h1 class="font-serif text-3xl sm:text-5xl font-bold text-white mb-4">Mandatory Public Disclosures</h1>
+          <p class="text-slate-200 text-base sm:text-lg max-w-2xl leading-relaxed">
+            In adherence to Central Board of Secondary Education (CBSE) transparency guidelines, all statutory certificates, safety clearances, academic calendars, and fee structures are published below for public inspection in PDF format.
+          </p>
+        </div>
+      </div>
+
+      <!-- Disclosures Content -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <!-- Quick General Information Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-12">
+          <div class="bg-navy-900 px-6 py-4 flex items-center justify-between">
+            <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-circle-info text-gold-400"></i>
+              <span>Section A: General School Information</span>
+            </h2>
+            <span class="text-xs text-gold-300 font-semibold">Session 2026–27</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <tbody class="divide-y divide-slate-100">
+                <tr class="hover:bg-slate-50">
+                  <td class="px-6 py-3.5 font-semibold text-navy-900 w-1/3">Name of the School</td>
+                  <td class="px-6 py-3.5 text-slate-700">St. Xavier's Global Academy</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="px-6 py-3.5 font-semibold text-navy-900">Affiliation No. & School Code</td>
+                  <td class="px-6 py-3.5 text-slate-700">Affiliation No: 1530482 | School Code: 15892</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="px-6 py-3.5 font-semibold text-navy-900">Complete Campus Address</td>
+                  <td class="px-6 py-3.5 text-slate-700">Knowledge Park, Sector-14, Chandrasekharpur, Bhubaneswar, Odisha – 751024</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="px-6 py-3.5 font-semibold text-navy-900">Principal Name & Qualification</td>
+                  <td class="px-6 py-3.5 text-slate-700">Dr. Meenakshi Deshmukh (M.Sc., B.Ed., Ph.D.)</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="px-6 py-3.5 font-semibold text-navy-900">Official Email & Contact</td>
+                  <td class="px-6 py-3.5 text-slate-700">principal@stxaviersglobal.edu.in | +91 (674) 258-9410</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Section B & C: PDF Documents Grid -->
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Statutory & Academic Records</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mt-1">Official Disclosure Documents (PDF)</h2>
+          </div>
+          <p class="text-xs text-slate-500"><i class="fa-solid fa-file-pdf text-rose-600 mr-1"></i> Click "Open PDF" on any document to view or download the official PDF file.</p>
+        </div>
+
+        <div id="disclosures-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: ADMISSIONS                                                   -->
+    <!-- =================================================================== -->
+    <section id="tab-admissions" class="tab-panel hidden">
+      <!-- Admissions Hero Section -->
+      <div class="relative bg-navy-900 text-white overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1920&q=80"
+          onerror="this.src='https://placehold.co/1920x600/152b54/eab945?text=Admissions+2026-27'"
+          alt="Students Learning Together"
+          class="absolute inset-0 w-full h-full object-cover opacity-25"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-900/90 to-navy-800/75"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+          <span class="inline-block px-3 py-1 rounded-full bg-gold-500/20 text-gold-300 text-xs font-bold uppercase tracking-wider mb-3">Academic Session 2026–27</span>
+          <h1 class="font-serif text-3xl sm:text-5xl font-bold text-white mb-4">Admissions & Enrollment</h1>
+          <p class="text-slate-200 text-base sm:text-lg max-w-2xl leading-relaxed">
+            Begin your child's journey toward academic distinction and character building. Applications are now open for Nursery through Grade IX and Grade XI (Science, Commerce & Humanities).
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <!-- 4-Step Admission Process -->
+        <div class="mb-16">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Transparent & Parent-Friendly</span>
+            <h2 class="font-serif text-3xl font-bold text-navy-900 mt-1">4-Step Admission Procedure</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
+              <span class="w-9 h-9 rounded-full bg-navy-900 text-gold-400 font-bold text-sm flex items-center justify-center mb-4">01</span>
+              <h3 class="font-bold text-navy-900 mb-2">Online Registration</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Complete the digital inquiry & registration form below with basic student and parent details to receive your application ID.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
+              <span class="w-9 h-9 rounded-full bg-navy-900 text-gold-400 font-bold text-sm flex items-center justify-center mb-4">02</span>
+              <h3 class="font-bold text-navy-900 mb-2">Campus Visit & Interaction</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Attend a guided campus tour followed by an informal readiness interaction (Nursery–V) or diagnostic assessment (VI–XI).</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
+              <span class="w-9 h-9 rounded-full bg-navy-900 text-gold-400 font-bold text-sm flex items-center justify-center mb-4">03</span>
+              <h3 class="font-bold text-navy-900 mb-2">Document Verification</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Submit birth certificate, previous school report card, transfer certificate (TC), and identity proofs at the Admissions Office.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative">
+              <span class="w-9 h-9 rounded-full bg-gold-500 text-navy-950 font-bold text-sm flex items-center justify-center mb-4">04</span>
+              <h3 class="font-bold text-navy-900 mb-2">Enrollment Confirmation</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Complete admission fee remittance within 7 days of selection notice to confirm seat allotment, house allocation, and transport.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Eligibility & Form Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Left: Age Criteria & Required Documents (5 cols) -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+              <div class="bg-navy-900 px-6 py-4 text-white font-bold text-base">
+                <i class="fa-solid fa-child-reaching text-gold-400 mr-2"></i> Age Eligibility Criteria (As of March 31, 2026)
+              </div>
+              <table class="w-full text-xs sm:text-sm text-left">
+                <thead class="bg-slate-50 text-navy-900 font-semibold border-b border-slate-200">
+                  <tr>
+                    <th class="px-5 py-3">Grade / Class</th>
+                    <th class="px-5 py-3">Minimum Age</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-700">
+                  <tr><td class="px-5 py-3 font-medium">Nursery</td><td class="px-5 py-3">3+ Years</td></tr>
+                  <tr><td class="px-5 py-3 font-medium">Junior KG (LKG)</td><td class="px-5 py-3">4+ Years</td></tr>
+                  <tr><td class="px-5 py-3 font-medium">Senior KG (UKG)</td><td class="px-5 py-3">5+ Years</td></tr>
+                  <tr><td class="px-5 py-3 font-medium">Grade I</td><td class="px-5 py-3">6+ Years</td></tr>
+                  <tr><td class="px-5 py-3 font-medium">Grades II – IX & XI</td><td class="px-5 py-3">Previous Class Pass & TC</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="bg-navy-50 rounded-2xl p-6 border border-navy-100">
+              <h3 class="font-bold text-navy-900 text-base mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-folder-open text-gold-600"></i>
+                <span>Documents Required at Admission</span>
+              </h3>
+              <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+                <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i><span>Attested copy of Municipal Birth Certificate</span></li>
+                <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i><span>Original Transfer Certificate (for Grade II onwards)</span></li>
+                <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i><span>Previous 2 years' Academic Progress Report Cards</span></li>
+                <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i><span>Aadhaar Card / Passport copy of Student & Parents</span></li>
+                <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i><span>4 recent passport-size photographs & Immunization Record</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right: Online Admission Application Form (7 cols) -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-md p-6 sm:p-8">
+            <div class="border-b border-slate-100 pb-4 mb-6">
+              <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Online Registration</span>
+              <h2 class="font-serif text-2xl font-bold text-navy-900 mt-0.5">Admission Application Form (2026–27)</h2>
+              <p class="text-xs text-slate-500 mt-1">Fill out the details below. Our admissions counselor will contact you within 24 working hours.</p>
+            </div>
+
+            <form id="admission-form" onsubmit="handleAdmissionSubmit(event)" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-navy-900 mb-1.5">Student's Full Name *</label>
+                  <input type="text" id="app-student-name" required placeholder="e.g., Aarav Sharma" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-navy-900 mb-1.5">Date of Birth *</label>
+                  <input type="date" id="app-dob" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-navy-900 mb-1.5">Applying for Grade *</label>
+                  <select id="app-grade" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-800">
+                    <option value="">-- Select Grade --</option>
+                    <option value="Nursery">Nursery</option>
+                    <option value="Junior KG">Junior KG (LKG)</option>
+                    <option value="Senior KG">Senior KG (UKG)</option>
+                    <option value="Grade I">Grade I</option>
+                    <option value="Grade II - V">Grades II – V (Primary)</option>
+                    <option value="Grade VI - VIII">Grades VI – VIII (Middle)</option>
+                    <option value="Grade IX">Grade IX (Secondary)</option>
+                    <option value="Grade XI - Science">Grade XI (Science Stream)</option>
+                    <option value="Grade XI - Commerce">Grade XI (Commerce Stream)</option>
+                    <option value="Grade XI - Humanities">Grade XI (Humanities Stream)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-navy-900 mb-1.5">Current / Previous School</label>
+                  <input type="text" id="app-prev-school" placeholder="Optional for Nursery" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-navy-900 mb-1.5">Parent / Guardian Name *</label>
+                  <input type="text" id="app-parent-name" required placeholder="e.g., Vikram Sharma" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-navy-900 mb-1.5">Mobile Number *</label>
+                  <input type="tel" id="app-phone" required placeholder="+91 98765 43210" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-navy-900 mb-1.5">Email Address *</label>
+                  <input type="email" id="app-email" required placeholder="parent@example.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-navy-900 mb-1.5">Transport Facility Needed?</label>
+                  <select id="app-transport" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-800">
+                    <option value="Yes">Yes, School GPS Bus Required</option>
+                    <option value="No">No, Own Arrangement</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-navy-900 mb-1.5">Additional Query or Campus Visit Preference</label>
+                <textarea id="app-notes" rows="2" placeholder="Mention preferred date/time for campus visit or any special queries..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+                <span>Submit Admission Application</span>
+                <i class="fa-solid fa-paper-plane text-gold-400"></i>
+              </button>
+            </form>
+
+            <!-- Confirmation Box (Hidden initially) -->
+            <div id="admission-success" class="hidden mt-6 p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+              <div class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-2xl text-emerald-600 mt-0.5"></i>
+                <div>
+                  <h4 class="font-bold text-base">Application Successfully Registered!</h4>
+                  <p class="text-xs sm:text-sm text-emerald-800 mt-1" id="admission-success-msg"></p>
+                  <button onclick="resetAdmissionForm()" class="mt-3 text-xs font-bold underline text-emerald-900 hover:text-emerald-700">Submit Another Application</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 5: GALLERY (PHOTOS BY EVENT WIDGETS & YOUTUBE VIDEOS)           -->
+    <!-- =================================================================== -->
+    <section id="tab-gallery" class="tab-panel hidden">
+      <!-- Gallery Hero Section -->
+      <div class="relative bg-navy-950 text-white overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1920&q=80"
+          onerror="this.src='https://placehold.co/1920x600/0d1d3b/eab945?text=Campus+Gallery'"
+          alt="School Cultural Event"
+          class="absolute inset-0 w-full h-full object-cover opacity-25"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-900/90 to-navy-800/75"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+          <span class="inline-block px-3 py-1 rounded-full bg-gold-500/20 text-gold-300 text-xs font-bold uppercase tracking-wider mb-3">Moments & Milestones</span>
+          <h1 class="font-serif text-3xl sm:text-5xl font-bold text-white mb-4">Campus Photo & Video Gallery</h1>
+          <p class="text-slate-200 text-base sm:text-lg max-w-2xl leading-relaxed">
+            Relive the vibrant spirit of St. Xavier's Global Academy. Browse curated event photo albums or watch our latest campus documentaries and event highlights on YouTube.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-20">
+        
+        <!-- SECTION 1: PHOTO GALLERY (SEPARATE EVENT WIDGETS -> EXPANDABLE NORMAL PHOTO GRID) -->
+        <div>
+          <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-4 mb-8">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-gold-600"><i class="fa-solid fa-camera-retro mr-1"></i> Event Albums</span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mt-1">Photo Gallery</h2>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500" id="photo-gallery-hint">Click any event widget below to view all photos from that event.</p>
+          </div>
+
+          <!-- View A: Event Widgets Grid (Default View) -->
+          <div id="photo-events-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+            <!-- Populated dynamically via JS -->
+          </div>
+
+          <!-- View B: Expanded Event Photos View (Shown when an event widget is clicked) -->
+          <div id="event-photos-detail" class="hidden">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 mb-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <button onclick="closeEventAlbum()" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gold-600 hover:text-navy-900 mb-2 transition-colors">
+                  <i class="fa-solid fa-arrow-left"></i>
+                  <span>Back to All Event Albums</span>
+                </button>
+                <h3 id="selected-event-title" class="font-serif text-2xl font-bold text-navy-900"></h3>
+                <p id="selected-event-meta" class="text-xs sm:text-sm text-slate-500 mt-1"></p>
+              </div>
+              <button onclick="closeEventAlbum()" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold transition-colors">
+                <i class="fa-solid fa-grid-2 mr-1.5 text-gold-400"></i> All Events
+              </button>
+            </div>
+
+            <!-- Normal Grid of All Photos for the Clicked Event -->
+            <div id="selected-event-photos-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: VIDEO GALLERY (WITH DIRECT YOUTUBE LINKS) -->
+        <div class="pt-4 border-t border-slate-200">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-rose-600"><i class="fa-brands fa-youtube mr-1"></i> Official YouTube Channel</span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mt-1">Video Gallery</h2>
+            </div>
+            <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition-colors">
+              <i class="fa-brands fa-youtube text-base"></i>
+              <span>Visit School YouTube Channel</span>
+            </a>
+          </div>
+
+          <div id="video-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =================================================================== -->
+  <!-- MODAL 1: NOTICE DETAIL MODAL                                        -->
+  <!-- =================================================================== -->
+  <div id="notice-modal" class="fixed inset-0 z-50 hidden bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden animate-[fadeSlideIn_0.2s_ease-out]">
+      <div class="bg-navy-900 px-6 py-4 flex items-center justify-between text-white">
+        <span id="modal-notice-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-gold-500 text-navy-950"></span>
+        <button onclick="closeNoticeModal()" class="text-slate-300 hover:text-white p-1">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div class="p-6">
+        <div class="text-xs text-slate-400 font-medium mb-1" id="modal-notice-date"></div>
+        <h3 id="modal-notice-title" class="font-serif text-xl font-bold text-navy-900 mb-3"></h3>
+        <p id="modal-notice-body" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line mb-6"></p>
+        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+          <span class="text-xs font-semibold text-navy-800">Issued by: Office of the Principal</span>
+          <button onclick="closeNoticeModal()" class="px-5 py-2 rounded-xl bg-navy-900 text-white text-xs font-semibold hover:bg-navy-800">Close Notice</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODAL 2: REAL INTERACTIVE PDF VIEWER FOR MANDATORY DISCLOSURES      -->
+  <!-- =================================================================== -->
+  <div id="pdf-modal" class="fixed inset-0 z-50 hidden bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-6">
+    <div class="bg-white rounded-2xl max-w-5xl w-full h-[90vh] flex flex-col shadow-2xl overflow-hidden border border-slate-300">
+      <!-- PDF Viewer Toolbar -->
+      <div class="bg-navy-900 text-white px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-lg bg-rose-600 text-white flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-file-pdf"></i>
+          </div>
+          <div class="truncate">
+            <h3 id="pdf-modal-title" class="font-bold text-sm sm:text-base truncate">Document Title.pdf</h3>
+            <p id="pdf-modal-subtitle" class="text-[11px] text-slate-300 truncate">Official CBSE Disclosure Record</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <a id="pdf-download-link" href="#" download="document.pdf" class="px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-bold flex items-center gap-1.5 transition-colors">
+            <i class="fa-solid fa-download"></i>
+            <span>Download PDF</span>
+          </a>
+          <button onclick="closePdfModal()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors">
+            <i class="fa-solid fa-xmark mr-1"></i> Close
+          </button>
+        </div>
+      </div>
+
+      <!-- Real Embedded PDF Iframe -->
+      <div class="flex-grow bg-slate-700 relative">
+        <iframe id="pdf-viewer-frame" class="w-full h-full border-0" title="Mandatory Disclosure PDF Viewer"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODAL 3: PHOTO LIGHTBOX VIEWER                                      -->
+  <!-- =================================================================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox()">
+    <div class="max-w-4xl w-full relative" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" class="absolute -top-11 right-0 text-white hover:text-gold-400 text-sm font-bold flex items-center gap-1.5">
+        <span>Close Photo</span>
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+      <img id="lightbox-img" src="" alt="Event Photo" class="w-full max-h-[78vh] object-contain rounded-xl shadow-2xl bg-navy-950" />
+      <p id="lightbox-caption" class="text-center text-white text-sm font-medium mt-3"></p>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- FOOTER                                                              -->
+  <!-- =================================================================== -->
+  <footer class="bg-navy-950 text-slate-300 border-t border-navy-800 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <!-- Brand Info -->
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-gold-500 text-navy-950 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div>
+              <span class="block font-serif font-bold text-white text-lg leading-tight">St. Xavier's Global Academy</span>
+              <span class="block text-[10px] uppercase tracking-widest text-gold-400">CBSE Affiliated • K–12</span>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed mb-4">
+            Nurturing intellectual curiosity, ethical leadership, and creative excellence since 1998. Affiliated to CBSE, New Delhi (Affiliation No: 1530482).
+          </p>
+          <div class="flex items-center gap-3">
+            <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-9 h-9 rounded-lg bg-navy-900 hover:bg-rose-600 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#facebook" onclick="event.preventDefault(); switchTab('gallery')" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-navy-900 hover:bg-gold-500 hover:text-navy-950 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#instagram" onclick="event.preventDefault(); switchTab('gallery')" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-navy-900 hover:bg-gold-500 hover:text-navy-950 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Navigation -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><button onclick="switchTab('home')" class="hover:text-gold-400 transition-colors">Home & Notice Board</button></li>
+            <li><button onclick="switchTab('about')" class="hover:text-gold-400 transition-colors">About School & Infrastructure</button></li>
+            <li><button onclick="switchTab('disclosures')" class="hover:text-gold-400 transition-colors">Mandatory Public Disclosures (PDF)</button></li>
+            <li><button onclick="switchTab('admissions')" class="hover:text-gold-400 transition-colors">Admissions 2026–27</button></li>
+            <li><button onclick="switchTab('gallery')" class="hover:text-gold-400 transition-colors">Event Photo & Video Gallery</button></li>
+          </ul>
+        </div>
+
+        <!-- Statutory Disclosures -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Key Disclosures</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><button onclick="switchTab('disclosures')" class="hover:text-gold-400 transition-colors">CBSE Affiliation Certificate</button></li>
+            <li><button onclick="switchTab('disclosures')" class="hover:text-gold-400 transition-colors">Fee Structure 2026–27</button></li>
+            <li><button onclick="switchTab('disclosures')" class="hover:text-gold-400 transition-colors">Building & Fire Safety Certificates</button></li>
+            <li><button onclick="switchTab('disclosures')" class="hover:text-gold-400 transition-colors">Annual Academic Calendar</button></li>
+            <li><button onclick="switchTab('disclosures')" class="hover:text-gold-400 transition-colors">School Management Committee</button></li>
+          </ul>
+        </div>
+
+        <!-- Contact Details -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Contact Campus</h4>
+          <ul class="space-y-3 text-xs text-slate-400">
+            <li class="flex items-start gap-2.5">
+              <i class="fa-solid fa-location-dot text-gold-400 mt-0.5"></i>
+              <span>Knowledge Park, Sector-14, Chandrasekharpur, Bhubaneswar, Odisha – 751024</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-phone text-gold-400"></i>
+              <span>+91 (674) 258-9410 / 98610-44210</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-envelope text-gold-400"></i>
+              <span>info@stxaviersglobal.edu.in</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-clock text-gold-400"></i>
+              <span>Mon – Sat: 8:00 AM – 4:00 PM</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-navy-900 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <p>&copy; 2026 St. Xavier's Global Academy. All Rights Reserved.</p>
+        <p>Designed for Academic Transparency & Student Excellence</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =================================================================== -->
+  <!-- APPLICATION JAVASCRIPT                                              -->
+  <!-- =================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. DATA REPOSITORY
+    // -----------------------------------------------------------------------
+    const NOTICES_DATA = [
+      {
+        id: 1,
+        title: "Pre-Board Examination Schedule & Admit Card Release (Grades X & XII)",
+        category: "Exams",
+        date: "December 02, 2026",
+        isNew: true,
+        body: "Dear Parents and Students,\n\nThe Pre-Board Examinations for Grades X and XII will commence on December 14, 2026. Reporting time at the examination hall is 8:15 AM sharp.\n\nStudents can collect their stamped Admit Cards from their respective Class Teachers starting December 08, 2026 after clearing library and laboratory dues."
+      },
+      {
+        id: 2,
+        title: "Annual Inter-House Science & Robotics Exhibition Registration",
+        category: "Events",
+        date: "November 28, 2026",
+        isNew: true,
+        body: "Students from Grades VI to XI are invited to submit working prototypes on 'Sustainable Smart Cities & Clean Energy' for the upcoming Annual Science & Robotics Conclave on December 18, 2026.\n\nTeam registrations (max 3 students per team) must be submitted to the STEM Lab Coordinator by December 10, 2026."
+      },
+      {
+        id: 3,
+        title: "Winter Vacation & Christmas Break Circular (2026–27)",
+        category: "Holidays",
+        date: "November 24, 2026",
+        isNew: false,
+        body: "Please be informed that the school will remain closed for Winter Vacation from December 24, 2026 to January 03, 2027 (both days inclusive).\n\nRegular classes for all wings will resume on Monday, January 04, 2027 at 8:00 AM. Administrative and Admissions offices will remain open from 9:30 AM to 2:30 PM during the break."
+      },
+      {
+        id: 4,
+        title: "Parent-Teacher Meeting (PTM) for Term-II Mid-Term Assessment",
+        category: "Exams",
+        date: "November 19, 2026",
+        isNew: false,
+        body: "A Parent-Teacher Meeting for Grades Nursery to IX will be held on Saturday, December 12, 2026 between 9:00 AM and 12:30 PM in the respective classrooms.\n\nParents are requested to adhere to their allotted roll-number time slots and accompany their ward in complete school uniform."
+      },
+      {
+        id: 5,
+        title: "Selections for Annual Athletic & Sports Championship 2027",
+        category: "Events",
+        date: "November 15, 2026",
+        isNew: false,
+        body: "Track and field trials for 100m, 200m, 400m relay, long jump, and shot put will be conducted during morning sports periods next week. Interested students should register with their House Captains."
+      }
+    ];
+
+    const DISCLOSURES_DATA = [
+      {
+        id: "aff-cert",
+        code: "DOC-01 • CBSE/AFF/1530482",
+        title: "CBSE Affiliation & Extension Certificate",
+        description: "Official grant letter issued by the Central Board of Secondary Education confirming Senior Secondary affiliation up to March 2030.",
+        issuedBy: "Central Board of Secondary Education, New Delhi",
+        date: "14 April 2025",
+        details: [
+          "Affiliation Number: 1530482 | School Code: 15892",
+          "Status: Senior Secondary Level (Classes Nursery to XII)",
+          "Streams Approved: Science, Commerce, and Humanities",
+          "Validity Period: Up to 31st March 2030"
+        ]
+      },
+      {
+        id: "trust-cert",
+        code: "DOC-02 • REG/TRUST/1998",
+        title: "Society / Trust Registration Certificate",
+        description: "Certified copy of registration of Xavier Educational & Charitable Trust under the Societies Registration Act XXI of 1860.",
+        issuedBy: "Inspector General of Registration, Odisha",
+        date: "19 June 1998 (Renewed 2023)",
+        details: [
+          "Trust Name: Xavier Educational & Charitable Trust",
+          "Registration Number: 20418/194 of 1998–99",
+          "Nature: Non-Proprietary, Non-Profit Educational Trust",
+          "Registered Office: Sector-14, Chandrasekharpur, Bhubaneswar"
+        ]
+      },
+      {
+        id: "noc-cert",
+        code: "DOC-03 • SME/NOC/4412",
+        title: "State Government No Objection Certificate (NOC)",
+        description: "Official No Objection Certificate issued by the Department of School & Mass Education for operating a CBSE affiliated institution.",
+        issuedBy: "Dept. of School & Mass Education, Govt. of Odisha",
+        date: "08 August 2024",
+        details: [
+          "NOC Memo No: SME-CBSE-NOC-04412/2024",
+          "Campus Area Verified: 18.2 Acres contiguous land",
+          "Medium of Instruction: English",
+          "Compliance Status: Fully Compliant with State Norms"
+        ]
+      },
+      {
+        id: "recog-cert",
+        code: "DOC-04 • RTE/REC/0981",
+        title: "Recognition Certificate Under RTE Act, 2009",
+        description: "Formal recognition certificate granted under Section 18 of the Right of Children to Free and Compulsory Education Act.",
+        issuedBy: "Directorate of Elementary & Secondary Education",
+        date: "22 February 2025",
+        details: [
+          "RTE Recognition Code: OD-BBSR-0981-2025",
+          "Classes Covered: Class I to Class VIII & Secondary Wing",
+          "25% EWS / Disadvantaged Group Quota: Actively Implemented",
+          "Renewal Validity: 5 Years"
+        ]
+      },
+      {
+        id: "building-cert",
+        code: "DOC-05 • PWD/STR/772",
+        title: "Building Structural Safety Certificate",
+        description: "Structural stability and earthquake-resistance clearance certificate issued by the Executive Engineer, Works Department.",
+        issuedBy: "Office of Executive Engineer (R&B Division)",
+        date: "10 January 2026",
+        details: [
+          "Certificate No: EE-R&B-BBSR-772/2026",
+          "Blocks Inspected: Administrative Block, Primary, Middle & Senior Wings",
+          "Seismic Zone Compliance: Zone-III Certified Safe",
+          "Barrier-Free Ramps & Elevators: Verified Operational"
+        ]
+      },
+      {
+        id: "fire-cert",
+        code: "DOC-06 • FIRE/NOC/3319",
+        title: "Fire Safety & Emergency Clearance Certificate",
+        description: "Annual fire prevention, hydrant pressure, smoke detector, and emergency evacuation compliance certificate.",
+        issuedBy: "Odisha Fire & Emergency Services",
+        date: "05 March 2026",
+        details: [
+          "Fire Safety Certificate No: FS-BBSR-3319/2026",
+          "Equipment Verified: Wet Riser Hydrants, CO2/ABC Extinguishers, Smoke Alarms",
+          "Evacuation Drills: Conducted Quarterly with Student & Staff Participation",
+          "Valid Until: 04 March 2027"
+        ]
+      },
+      {
+        id: "fee-structure",
+        code: "DOC-07 • FIN/FEE/2026-27",
+        title: "Annual Fee Structure (Session 2026–27)",
+        description: "Detailed grade-wise breakdown of tuition fees, laboratory charges, and optional transport fees approved by the PTA & SMC.",
+        issuedBy: "School Management Committee & Finance Office",
+        date: "01 February 2026",
+        details: [
+          "Nursery – KG: INR 3,400 / month (Tuition) | No Hidden Charges",
+          "Grades I – V: INR 3,950 / month (Inclusive of Smart Class & Library)",
+          "Grades VI – VIII: INR 4,400 / month (Inclusive of Robotics & STEM Lab)",
+          "Grades IX – XII: INR 4,950 / month (Inclusive of Science/Computer Labs)"
+        ]
+      },
+      {
+        id: "academic-cal",
+        code: "DOC-08 • ACAD/CAL/2026",
+        title: "Annual Academic & Examination Calendar",
+        description: "Complete schedule of instructional days, term examinations, parent-teacher meetings, sports meets, and gazetted holidays.",
+        issuedBy: "Academic Council, St. Xavier's Global Academy",
+        date: "15 March 2026",
+        details: [
+          "Total Instructional Days: 224 Working Days",
+          "Term-I Assessments: September 2026 | Term-II: February–March 2027",
+          "Annual Cultural & Science Fest: December 2026",
+          "Parent-Teacher Interactions: Scheduled after every periodic assessment"
+        ]
+      },
+      {
+        id: "smc-list",
+        code: "DOC-09 • GOV/SMC/2026",
+        title: "School Management Committee (SMC) & PTA",
+        description: "List of elected parent representatives, teacher members, educationists, and trust nominees governing school policies.",
+        issuedBy: "Administrative Office",
+        date: "12 April 2026",
+        details: [
+          "Chairperson: Mr. Raghavendra Nanda (Retd. IAS)",
+          "Member Secretary: Dr. Meenakshi Deshmukh (Principal)",
+          "Parent Representatives: 4 Elected Members (2 Mothers, 2 Fathers)",
+          "Teacher & CBSE Nominee Members: 4 Senior Educators"
+        ]
+      }
+    ];
+
+    const PHOTO_EVENTS_DATA = [
+      {
+        id: "sports-meet",
+        title: "Annual Athletic & Sports Meet 2026",
+        date: "January 18, 2026",
+        location: "Olympic Track & Field Arena",
+        cover: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=800&q=80",
+        description: "Track races, march-past parade, relay championships, and medal ceremonies across all four school houses.",
+        photos: [
+          { url: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=80", caption: "100m Sprint Finals at the Main Track" },
+          { url: "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=80", caption: "Inter-House Cycling & Endurance Relay" },
+          { url: "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=900&q=80", caption: "Senior Basketball Championship Match" },
+          { url: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80", caption: "Under-16 Football Tournament Kickoff" },
+          { url: "https://images.unsplash.com/photo-1526676037777-05a232554f77?auto=format&fit=crop&w=900&q=80", caption: "Victory Podium & Overall Trophy Presentation" },
+          { url: "https://images.unsplash.com/photo-1519315901367-f34ff9154487?auto=format&fit=crop&w=900&q=80", caption: "Aquatic Gala at the Campus Swimming Pool" }
+        ]
+      },
+      {
+        id: "science-expo",
+        title: "Science, AI & Robotics Exhibition",
+        date: "November 14, 2026",
+        location: "STEM Innovation Center",
+        cover: "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=800&q=80",
+        description: "Over 120 student-engineered working models in autonomous robotics, solar micro-grids, and biotechnology.",
+        photos: [
+          { url: "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=80", caption: "Autonomous Rover Demonstration by Grade IX Students" },
+          { url: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80", caption: "Green Chemistry & Water Purification Experiment" },
+          { url: "https://images.unsplash.com/photo-1561557944-6e7860d1a7eb?auto=format&fit=crop&w=900&q=80", caption: "3D Printing & Drone Aerodynamics Pavilion" },
+          { url: "https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=900&q=80", caption: "Microbiology & Plant Genetics Showcase" }
+        ]
+      },
+      {
+        id: "cultural-fest",
+        title: "Spandan – Annual Cultural & Arts Gala",
+        date: "October 22, 2026",
+        location: "Xavier Grand Auditorium",
+        cover: "https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=800&q=80",
+        description: "Classical Odissi dance recitals, school symphony orchestra, theatrical plays, and fine arts exhibitions.",
+        photos: [
+          { url: "https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=900&q=80", caption: "School Symphony Orchestra Opening Performance" },
+          { url: "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=900&q=80", caption: "Contemporary & Classical Dance Ensemble" },
+          { url: "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=900&q=80", caption: "Student Canvas & Sculpture Art Gallery" },
+          { url: "https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=900&q=80", caption: "Shakespearean Drama Production by Senior Wing" }
+        ]
+      },
+      {
+        id: "independence-day",
+        title: "Independence Day & Investiture Ceremony",
+        date: "August 15, 2026",
+        location: "Central Flag Quadrangle",
+        cover: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80",
+        description: "Flag hoisting, NCC cadet parade, patriotic choir, and badge pinning of the newly elected Student Council.",
+        photos: [
+          { url: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80", caption: "Morning Assembly & Student Council Oath Ceremony" },
+          { url: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=900&q=80", caption: "Patriotic Choral Presentation by Primary Wing" },
+          { url: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=900&q=80", caption: "Tree Plantation Drive by Eco-Club Prefects" }
+        ]
+      },
+      {
+        id: "convocation",
+        title: "Grade XII Graduation & Farewell",
+        date: "February 10, 2026",
+        location: "Heritage Lawn & Auditorium",
+        cover: "https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=800&q=80",
+        description: "Candlelight blessing ceremony, citation awards, and valedictory speeches celebrating our graduating batch.",
+        photos: [
+          { url: "https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=900&q=80", caption: "Class of 2026 Graduating Batch Celebration" },
+          { url: "https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?auto=format&fit=crop&w=900&q=80", caption: "Valedictorian Address & Academic Excellence Citations" },
+          { url: "https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=80", caption: "Faculty & Graduating Students Group Photograph" }
+        ]
+      }
+    ];
+
+    const VIDEO_GALLERY_DATA = [
+      {
+        title: "St. Xavier's Global Academy – 4K Campus Virtual Tour",
+        duration: "06:42",
+        views: "14.2K views",
+        date: "2 months ago",
+        thumbnail: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80",
+        youtubeUrl: "https://www.youtube.com/results?search_query=modern+school+campus+virtual+tour"
+      },
+      {
+        title: "Spandan 2026: Annual Cultural & Symphony Highlights",
+        duration: "12:15",
+        views: "9.8K views",
+        date: "1 month ago",
+        thumbnail: "https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=800&q=80",
+        youtubeUrl: "https://www.youtube.com/results?search_query=school+annual+day+cultural+program+highlights"
+      },
+      {
+        title: "Inside Our Atal Tinkering & Robotics Innovation Lab",
+        duration: "04:50",
+        views: "6.4K views",
+        date: "3 weeks ago",
+        thumbnail: "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=800&q=80",
+        youtubeUrl: "https://www.youtube.com/results?search_query=school+robotics+science+exhibition+projects"
+      },
+      {
+        title: "Annual Athletic Championship & House March Past",
+        duration: "08:30",
+        views: "11.1K views",
+        date: "4 months ago",
+        thumbnail: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=800&q=80",
+        youtubeUrl: "https://www.youtube.com/results?search_query=school+annual+sports+day+march+past"
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 2. TAB NAVIGATION LOGIC
+    // -----------------------------------------------------------------------
+    function switchTab(tabId) {
+      // Hide all tab panels
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.add('hidden');
+      });
+
+      // Show requested panel
+      const targetPanel = document.getElementById(`tab-${tabId}`);
+      if (targetPanel) {
+        targetPanel.classList.remove('hidden');
+      }
+
+      // Update Desktop Nav active states
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.add('nav-link-active');
+        } else {
+          btn.classList.remove('nav-link-active');
+        }
+      });
+
+      // Update Mobile Nav active states
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.add('bg-navy-50', 'text-gold-600');
+        } else {
+          btn.classList.remove('bg-navy-50', 'text-gold-600');
+        }
+      });
+
+      // Reset gallery view to event albums whenever entering Gallery tab
+      if (tabId === 'gallery') {
+        closeEventAlbum();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('mobile-menu-icon');
+      menu.classList.toggle('hidden');
+      if (menu.classList.contains('hidden')) {
+        icon.classList.remove('fa-xmark');
+        icon.classList.add('fa-bars');
+      } else {
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-xmark');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. NOTICE BOARD RENDERING & MODAL
+    // -----------------------------------------------------------------------
+    function renderNotices(category = 'All') {
+      const container = document.getElementById('notices-list');
+      const filtered = category === 'All'
+        ? NOTICES_DATA
+        : NOTICES_DATA.filter(n => n.category === category);
+
+      container.innerHTML = filtered.map(notice => {
+        const badgeColors = {
+          Exams: 'bg-amber-100 text-amber-800',
+          Events: 'bg-sky-100 text-sky-800',
+          Holidays: 'bg-emerald-100 text-emerald-800'
+        };
+        const badgeStyle = badgeColors[notice.category] || 'bg-slate-100 text-slate-700';
+
+        return `
+          <div onclick="openNoticeModal(${notice.id})" class="p-5 hover:bg-navy-50/60 cursor-pointer transition-colors group">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold ${badgeStyle}">${notice.category}</span>
+                ${notice.isNew ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-600 text-white uppercase tracking-wider">New</span>' : ''}
+              </div>
+              <span class="text-xs text-slate-400 font-medium"><i class="fa-regular fa-calendar mr-1"></i>${notice.date}</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-navy-900 group-hover:text-gold-600 transition-colors leading-snug">
+              ${notice.title}
+            </h3>
+            <p class="text-xs text-slate-500 mt-1 line-clamp-1">${notice.body}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterNotices(category) {
+      document.querySelectorAll('.notice-filter-btn').forEach(btn => {
+        if (btn.textContent.trim() === category) {
+          btn.classList.remove('bg-navy-800', 'text-slate-200');
+          btn.classList.add('bg-gold-500', 'text-navy-950');
+        } else {
+          btn.classList.remove('bg-gold-500', 'text-navy-950');
+          btn.classList.add('bg-navy-800', 'text-slate-200');
+        }
+      });
+      renderNotices(category);
+    }
+
+    function openNoticeModal(id) {
+      const notice = NOTICES_DATA.find(n => n.id === id);
+      if (!notice) return;
+      document.getElementById('modal-notice-badge').textContent = notice.category;
+      document.getElementById('modal-notice-date').textContent = `Published on ${notice.date}`;
+      document.getElementById('modal-notice-title').textContent = notice.title;
+      document.getElementById('modal-notice-body').textContent = notice.body;
+      document.getElementById('notice-modal').classList.remove('hidden');
+    }
+
+    function closeNoticeModal() {
+      document.getElementById('notice-modal').classList.add('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. MANDATORY DISCLOSURES + REAL IN-BROWSER PDF GENERATOR
+    // -----------------------------------------------------------------------
+    function renderDisclosures() {
+      const grid = document.getElementById('disclosures-grid');
+      grid.innerHTML = DISCLOSURES_DATA.map(doc => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[11px] font-bold text-navy-700 bg-navy-50 px-2.5 py-1 rounded-lg">${doc.code}</span>
+              <span class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-file-pdf"></i>
+              </span>
+            </div>
+            <h3 class="font-bold text-navy-900 text-base sm:text-lg mb-2 leading-snug">${doc.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">${doc.description}</p>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+            <div class="text-[11px] text-slate-400">
+              <span class="block font-semibold text-slate-500">Updated: ${doc.date}</span>
+            </div>
+            <button onclick="openDisclosurePdf('${doc.id}')" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-gold-500 hover:text-navy-950 text-white text-xs font-bold transition-colors flex items-center gap-2 shrink-0">
+              <i class="fa-solid fa-eye"></i>
+              <span>Open PDF</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /**
+     * Generates a genuine, standards-compliant PDF 1.4 binary Blob on the fly
+     * so the browser renders a real interactive PDF document inside the modal iframe.
+     */
+    function buildRealPdfBlob(doc) {
+      const sanitize = (str) => str.replace(/[^\x20-\x7E]/g, '-').replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+
+      const lines = [
+        { text: "ST. XAVIER'S GLOBAL ACADEMY", size: 18, y: 760, bold: true },
+        { text: "Knowledge Park, Sector-14, Bhubaneswar, Odisha - 751024", size: 10, y: 742, bold: false },
+        { text: "CBSE Affiliation No: 1530482 | School Code: 15892", size: 10, y: 728, bold: false },
+        { text: "__________________________________________________________________________", size: 10, y: 716, bold: false },
+        { text: "MANDATORY PUBLIC DISCLOSURE (CBSE APPENDIX IX)", size: 12, y: 692, bold: true },
+        { text: `Document Reference: ${doc.code}`, size: 10, y: 672, bold: false },
+        { text: `Title: ${doc.title}`, size: 14, y: 646, bold: true },
+        { text: `Issuing Authority: ${doc.issuedBy}`, size: 10, y: 624, bold: false },
+        { text: `Date of Issue / Verification: ${doc.date}`, size: 10, y: 608, bold: false },
+        { text: "Summary & Scope:", size: 11, y: 578, bold: true }
+      ];
+
+      // Wrap description text into ~78-char lines
+      const descWords = doc.description.split(' ');
+      let currentLine = '';
+      let cursorY = 560;
+      descWords.forEach(word => {
+        if ((currentLine + word).length > 78) {
+          lines.push({ text: currentLine.trim(), size: 10, y: cursorY, bold: false });
+          cursorY -= 15;
+          currentLine = word + ' ';
+        } else {
+          currentLine += word + ' ';
+        }
+      });
+      if (currentLine.trim()) {
+        lines.push({ text: currentLine.trim(), size: 10, y: cursorY, bold: false });
+        cursorY -= 25;
+      }
+
+      lines.push({ text: "Verified Statutory Particulars:", size: 11, y: cursorY, bold: true });
+      cursorY -= 18;
+
+      doc.details.forEach((detail, idx) => {
+        lines.push({ text: `${idx + 1}. ${detail}`, size: 10, y: cursorY, bold: false });
+        cursorY -= 17;
+      });
+
+      cursorY -= 30;
+      lines.push({ text: "ATTESTED & VERIFIED TRUE COPY", size: 10, y: cursorY, bold: true });
+      cursorY -= 16;
+      lines.push({ text: "Dr. Meenakshi Deshmukh (Principal) | St. Xavier's Global Academy", size: 10, y: cursorY, bold: false });
+
+      let streamContent = "BT\n";
+      lines.forEach(item => {
+        const fontRef = item.bold ? "/F2" : "/F1";
+        streamContent += `${fontRef} ${item.size} Tf\n50 ${item.y} Td\n(${sanitize(item.text)}) Tj\n-50 -${item.y} Td\n`;
+      });
+      streamContent += "ET";
+
+      const objects = [];
+      objects.push("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+      objects.push("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
+      objects.push("3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 812] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>\nendobj\n");
+      objects.push("4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n");
+      objects.push("5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n");
+      objects.push(`6 0 obj\n<< /Length ${streamContent.length} >>\nstream\n${streamContent}\nendstream\nendobj\n`);
+
+      let pdf = "%PDF-1.4\n";
+      const offsets = [0];
+      objects.forEach(obj => {
+        offsets.push(pdf.length);
+        pdf += obj;
+      });
+
+      const xrefStart = pdf.length;
+      pdf += `xref\n0 ${objects.length + 1}\n`;
+      pdf += "0000000000 65535 f \n";
+      for (let i = 1; i <= objects.length; i++) {
+        pdf += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
+      }
+      pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+
+      return new Blob([pdf], { type: 'application/pdf' });
+    }
+
+    let activePdfUrl = null;
+
+    function openDisclosurePdf(docId) {
+      const doc = DISCLOSURES_DATA.find(d => d.id === docId);
+      if (!doc) return;
+
+      if (activePdfUrl) {
+        URL.revokeObjectURL(activePdfUrl);
+      }
+
+      const pdfBlob = buildRealPdfBlob(doc);
+      activePdfUrl = URL.createObjectURL(pdfBlob);
+
+      document.getElementById('pdf-modal-title').textContent = `${doc.title}.pdf`;
+      document.getElementById('pdf-modal-subtitle').textContent = `${doc.code} • ${doc.issuedBy}`;
+      document.getElementById('pdf-viewer-frame').src = activePdfUrl;
+
+      const dlLink = document.getElementById('pdf-download-link');
+      dlLink.href = activePdfUrl;
+      dlLink.download = `${doc.title.replace(/\s+/g, '_')}.pdf`;
+
+      document.getElementById('pdf-modal').classList.remove('hidden');
+    }
+
+    function closePdfModal() {
+      document.getElementById('pdf-modal').classList.add('hidden');
+      document.getElementById('pdf-viewer-frame').src = 'about:blank';
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. ADMISSIONS FORM HANDLER
+    // -----------------------------------------------------------------------
+    function handleAdmissionSubmit(event) {
+      event.preventDefault();
+      const studentName = document.getElementById('app-student-name').value.trim();
+      const grade = document.getElementById('app-grade').value;
+      const parentName = document.getElementById('app-parent-name').value.trim();
+      const refNo = 'SXGA-2026-' + Math.floor(1000 + Math.random() * 9000);
+
+      const msgEl = document.getElementById('admission-success-msg');
+      msgEl.innerHTML = `Thank you, <strong>${parentName}</strong>! Your admission registration for <strong>${studentName}</strong> (${grade}) has been recorded under Reference ID <strong>${refNo}</strong>. Our Admissions Counselor will call you shortly to schedule your campus visit.`;
+
+      document.getElementById('admission-form').classList.add('hidden');
+      document.getElementById('admission-success').classList.remove('hidden');
+    }
+
+    function resetAdmissionForm() {
+      document.getElementById('admission-form').reset();
+      document.getElementById('admission-form').classList.remove('hidden');
+      document.getElementById('admission-success').classList.add('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. GALLERY (EVENT PHOTO WIDGETS -> NORMAL PHOTO GRID & YOUTUBE VIDEOS)
+    // -----------------------------------------------------------------------
+    function renderGallery() {
+      // Render Event Album Widgets
+      const eventsGrid = document.getElementById('photo-events-grid');
+      eventsGrid.innerHTML = PHOTO_EVENTS_DATA.map(event => `
+        <div onclick="openEventAlbum('${event.id}')" class="group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all cursor-pointer flex flex-col">
+          <div class="relative h-56 overflow-hidden bg-navy-900">
+            <img
+              src="${event.cover}"
+              onerror="this.src='https://placehold.co/800x500/152b54/eab945?text=${encodeURIComponent(event.title)}'"
+              alt="${event.title}"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-transparent"></div>
+            <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-navy-950/85 backdrop-blur-sm text-gold-300 text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-regular fa-images"></i> ${event.photos.length} Photos
+            </span>
+            <div class="absolute bottom-3.5 left-4 right-4 text-white">
+              <span class="text-[11px] font-semibold text-gold-300 block">${event.date}</span>
+              <h3 class="font-serif text-lg font-bold leading-snug group-hover:text-gold-300 transition-colors">${event.title}</h3>
+            </div>
+          </div>
+          <div class="p-5 flex-grow flex flex-col justify-between">
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">${event.description}</p>
+            <div class="flex items-center justify-between text-xs font-bold text-navy-900 group-hover:text-gold-600 pt-3 border-t border-slate-100">
+              <span><i class="fa-solid fa-location-dot text-gold-600 mr-1"></i> ${event.location}</span>
+              <span class="inline-flex items-center gap-1">Open Album <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Render YouTube Video Gallery Cards
+      const videoGrid = document.getElementById('video-gallery-grid');
+      videoGrid.innerHTML = VIDEO_GALLERY_DATA.map(video => `
+        <a href="${video.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition-all flex flex-col">
+          <div class="relative h-44 bg-navy-950 overflow-hidden">
+            <img
+              src="${video.thumbnail}"
+              onerror="this.src='https://placehold.co/800x450/0d1d3b/eab945?text=YouTube+Video'"
+              alt="${video.title}"
+              class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/40 transition-colors">
+              <div class="w-12 h-12 rounded-full bg-rose-600 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-play ml-0.5 text-lg"></i>
+              </div>
+            </div>
+            <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-black/80 text-white text-[11px] font-semibold">${video.duration}</span>
+          </div>
+          <div class="p-4 flex-grow flex flex-col justify-between">
+            <h3 class="font-bold text-sm text-navy-900 group-hover:text-rose-600 transition-colors line-clamp-2 mb-2">${video.title}</h3>
+            <div class="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-100">
+              <span>${video.views} • ${video.date}</span>
+              <span class="font-bold text-rose-600 flex items-center gap-1"><i class="fa-brands fa-youtube"></i> Watch</span>
+            </div>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    function openEventAlbum(eventId) {
+      const eventObj = PHOTO_EVENTS_DATA.find(e => e.id === eventId);
+      if (!eventObj) return;
+
+      document.getElementById('photo-events-grid').classList.add('hidden');
+      document.getElementById('photo-gallery-hint').textContent = `Showing all ${eventObj.photos.length} photos from "${eventObj.title}". Click any photo to enlarge.`;
+
+      document.getElementById('selected-event-title').textContent = eventObj.title;
+      document.getElementById('selected-event-meta').textContent = `${eventObj.date} • ${eventObj.location} • ${eventObj.photos.length} Photographs`;
+
+      const photosGrid = document.getElementById('selected-event-photos-grid');
+      photosGrid.innerHTML = eventObj.photos.map(photo => `
+        <div onclick="openLightbox('${photo.url}', '${photo.caption.replace(/'/g, "\\'")}')" class="group bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md cursor-pointer transition-all">
+          <div class="relative h-52 overflow-hidden bg-slate-100">
+            <img
+              src="${photo.url}"
+              onerror="this.src='https://placehold.co/600x450/152b54/eab945?text=Event+Photo'"
+              alt="${photo.caption}"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+            <div class="absolute inset-0 bg-navy-950/0 group-hover:bg-navy-950/30 transition-colors flex items-center justify-center">
+              <span class="opacity-0 group-hover:opacity-100 w-10 h-10 rounded-full bg-white/90 text-navy-900 flex items-center justify-center shadow transition-opacity">
+                <i class="fa-solid fa-magnifying-glass-plus"></i>
+              </span>
+            </div>
+          </div>
+          <div class="p-3.5">
+            <p class="text-xs font-medium text-slate-700 leading-snug">${photo.caption}</p>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('event-photos-detail').classList.remove('hidden');
+    }
+
+    function closeEventAlbum() {
+      document.getElementById('event-photos-detail').classList.add('hidden');
+      document.getElementById('photo-events-grid').classList.remove('hidden');
+      document.getElementById('photo-gallery-hint').textContent = 'Click any event widget below to view all photos from that event.';
+    }
+
+    function openLightbox(imgUrl, caption) {
+      document.getElementById('lightbox-img').src = imgUrl;
+      document.getElementById('lightbox-caption').textContent = caption;
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. INITIALIZE APPLICATION ON LOAD
+    // -----------------------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNotices('All');
+      renderDisclosures();
+      renderGallery();
+      switchTab('home');
+    });
+  </script>
+</body>
+</html>
