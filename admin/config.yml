@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: lalabhai2007/YOUR_REPO_NAME
+  repo: lalabhai2007/school-website
   branch: main
 
 media_folder: "uploads"
