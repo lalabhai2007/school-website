@@ -1,1 +1,80 @@
+backend:
+  name: github
+  repo: lalabhai2007/school-website
+  branch: main
 
+
+media_folder: "uploads"
+public_folder: "./uploads"
+
+collections:
+  - name: "school_content"
+    label: "School Website Content"
+    files:
+      - name: "notices"
+        label: "Notice Board & Circulars"
+        file: "data/notices.json"
+        format: "json"
+        fields:
+          - name: "notices"
+            label: "Notices"
+            label_singular: "Notice"
+            widget: "list"
+            fields:
+              - { name: "id", label: "Circular ID (e.g. N-2026-05)", widget: "string" }
+              - { name: "title", label: "Notice Title", widget: "string" }
+              - name: "category"
+                label: "Category"
+                widget: "select"
+                options: ["Exams", "Events", "Holidays"]
+              - { name: "date", label: "Published Date", widget: "string", default: "December 04, 2026" }
+              - { name: "summary", label: "Short Summary", widget: "text" }
+              - { name: "body", label: "Full Circular Details", widget: "text" }
+
+      - name: "disclosures"
+        label: "Mandatory Disclosures (PDFs)"
+        file: "data/disclosures.json"
+        format: "json"
+        fields:
+          - name: "disclosures"
+            label: "Disclosure Documents"
+            label_singular: "Document"
+            widget: "list"
+            fields:
+              - { name: "code", label: "Document Code (e.g. DOC-10)", widget: "string" }
+              - { name: "title", label: "Document Title", widget: "string" }
+              - { name: "description", label: "Short Description", widget: "text" }
+              - { name: "updated", label: "Last Updated (Month Year)", widget: "string" }
+              - { name: "pdfUrl", label: "Upload PDF File", widget: "file", required: false }
+
+      - name: "gallery"
+        label: "Photo & Video Gallery"
+        file: "data/gallery.json"
+        format: "json"
+        fields:
+          - name: "albums"
+            label: "Event Photo Albums"
+            label_singular: "Event Album"
+            widget: "list"
+            fields:
+              - { name: "id", label: "Album Slug (e.g. sports-day-2026)", widget: "string" }
+              - { name: "title", label: "Event Title", widget: "string" }
+              - { name: "date", label: "Event Date", widget: "string" }
+              - { name: "location", label: "Venue / Location", widget: "string" }
+              - { name: "description", label: "Event Description", widget: "text" }
+              - { name: "cover", label: "Album Cover Photo", widget: "image" }
+              - name: "photos", label: "Event Photos", widget: "list", fields:
+                  [
+                    { name: "url", label: "Photo", widget: "image" },
+                    { name: "caption", label: "Photo Caption", widget: "string" }
+                  ]
+          - name: "videos"
+            label: "YouTube Video Gallery"
+            label_singular: "Video"
+            widget: "list"
+            fields:
+              - { name: "title", label: "Video Title", widget: "string" }
+              - { name: "duration", label: "Duration (e.g. 05:30)", widget: "string" }
+              - { name: "category", label: "Category (e.g. Campus Tour, Events)", widget: "string" }
+              - { name: "thumbnail", label: "Video Thumbnail", widget: "image" }
+              - { name: "youtubeUrl", label: "Full YouTube Link", widget: "string" }
