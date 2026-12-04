@@ -31,7 +31,7 @@
           }
         }
       }
-    }
+    };
   </script>
   <style>
     .tab-panel { display: none; animation: fadeIn 0.25s ease-out; }
@@ -66,7 +66,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
         <!-- School Logo & Name -->
-        <button onclick="switchTab('home')" class="flex items-center gap-3.5 text-left group focus:outline-none">
+        <button type="button" onclick="switchTab('home')" class="flex items-center gap-3.5 text-left group focus:outline-none">
           <div class="w-12 h-12 rounded-xl bg-navy-900 flex items-center justify-center text-gold-400 shadow-md group-hover:bg-navy-800 transition">
             <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
@@ -81,15 +81,15 @@
 
         <!-- Desktop Tabs -->
         <nav class="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
-          <button data-tab="home" onclick="switchTab('home')" class="nav-btn px-4 py-2.5 rounded-lg text-sm font-semibold transition">HOME</button>
-          <button data-tab="about" onclick="switchTab('about')" class="nav-btn px-4 py-2.5 rounded-lg text-sm font-semibold transition">ABOUT SCHOOL</button>
-          <button data-tab="disclosures" onclick="switchTab('disclosures')" class="nav-btn px-4 py-2.5 rounded-lg text-sm font-semibold transition">MANDATORY DISCLOSURES</button>
-          <button data-tab="admissions" onclick="switchTab('admissions')" class="nav-btn px-4 py-2.5 rounded-lg text-sm font-semibold transition">ADMISSIONS</button>
-          <button data-tab="gallery" onclick="switchTab('gallery')" class="nav-btn px-4 py-2.5 rounded-lg text-sm font-semibold transition">GALLERY</button>
+          <button type="button" data-tab="home" onclick="switchTab('home')" class="nav-btn px-4 py-2.5 rounded-lg text-sm font-semibold transition">HOME</button>
+          <button type="button" data-tab="about" onclick="switchTab('about')" class="nav-btn px-4 py-2.5 rounded-lg text-sm font-semibold transition">ABOUT SCHOOL</button>
+          <button type="button" data-tab="disclosures" onclick="switchTab('disclosures')" class="nav-btn px-4 py-2.5 rounded-lg text-sm font-semibold transition">MANDATORY DISCLOSURES</button>
+          <button type="button" data-tab="admissions" onclick="switchTab('admissions')" class="nav-btn px-4 py-2.5 rounded-lg text-sm font-semibold transition">ADMISSIONS</button>
+          <button type="button" data-tab="gallery" onclick="switchTab('gallery')" class="nav-btn px-4 py-2.5 rounded-lg text-sm font-semibold transition">GALLERY</button>
         </nav>
 
         <!-- Mobile Menu Button -->
-        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none" aria-label="Toggle Menu">
+        <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none" aria-label="Toggle Menu">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -99,11 +99,11 @@
 
     <!-- Mobile Navigation Drawer -->
     <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-1">
-      <button data-tab="home" onclick="switchTab('home'); toggleMobileMenu()" class="mobile-nav-btn block w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold">HOME</button>
-      <button data-tab="about" onclick="switchTab('about'); toggleMobileMenu()" class="mobile-nav-btn block w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold">ABOUT SCHOOL</button>
-      <button data-tab="disclosures" onclick="switchTab('disclosures'); toggleMobileMenu()" class="mobile-nav-btn block w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold">MANDATORY DISCLOSURES</button>
-      <button data-tab="admissions" onclick="switchTab('admissions'); toggleMobileMenu()" class="mobile-nav-btn block w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold">ADMISSIONS</button>
-      <button data-tab="gallery" onclick="switchTab('gallery'); toggleMobileMenu()" class="mobile-nav-btn block w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold">GALLERY</button>
+      <button type="button" data-tab="home" onclick="switchTab('home'); toggleMobileMenu()" class="mobile-nav-btn block w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold">HOME</button>
+      <button type="button" data-tab="about" onclick="switchTab('about'); toggleMobileMenu()" class="mobile-nav-btn block w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold">ABOUT SCHOOL</button>
+      <button type="button" data-tab="disclosures" onclick="switchTab('disclosures'); toggleMobileMenu()" class="mobile-nav-btn block w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold">MANDATORY DISCLOSURES</button>
+      <button type="button" data-tab="admissions" onclick="switchTab('admissions'); toggleMobileMenu()" class="mobile-nav-btn block w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold">ADMISSIONS</button>
+      <button type="button" data-tab="gallery" onclick="switchTab('gallery'); toggleMobileMenu()" class="mobile-nav-btn block w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold">GALLERY</button>
     </div>
   </header>
 
@@ -127,10 +127,10 @@
               Welcome to St. Xavier's Global Academy—a vibrant 12-acre learning campus blending rigorous CBSE academics, hands-on STEM labs, performing arts, and character education.
             </p>
             <div class="flex flex-wrap gap-4 pt-2">
-              <button onclick="switchTab('admissions')" class="px-6 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm shadow-lg transition">
+              <button type="button" onclick="switchTab('admissions')" class="px-6 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm shadow-lg transition">
                 Apply for Admission 2026-27
               </button>
-              <button onclick="switchTab('about')" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm transition">
+              <button type="button" onclick="switchTab('about')" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm transition">
                 Explore Our Campus
               </button>
             </div>
@@ -168,14 +168,14 @@
               <h2 class="font-serif text-xl font-bold text-navy-900">Notice Board &amp; Circulars</h2>
             </div>
             <div class="flex gap-1.5 text-xs" id="noticeFilters">
-              <button onclick="filterNotices('All')" class="notice-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-navy-900 text-white">All</button>
-              <button onclick="filterNotices('Exams')" class="notice-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-200 text-slate-700 hover:bg-slate-300">Exams</button>
-              <button onclick="filterNotices('Events')" class="notice-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-200 text-slate-700 hover:bg-slate-300">Events</button>
-              <button onclick="filterNotices('Holidays')" class="notice-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-200 text-slate-700 hover:bg-slate-300">Holidays</button>
+              <button type="button" onclick="filterNotices('All')" class="notice-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-navy-900 text-white">All</button>
+              <button type="button" onclick="filterNotices('Exams')" class="notice-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-200 text-slate-700 hover:bg-slate-300">Exams</button>
+              <button type="button" onclick="filterNotices('Events')" class="notice-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-200 text-slate-700 hover:bg-slate-300">Events</button>
+              <button type="button" onclick="filterNotices('Holidays')" class="notice-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-slate-200 text-slate-700 hover:bg-slate-300">Holidays</button>
             </div>
           </div>
           <div id="noticeList" class="divide-y divide-slate-100 p-2 max-h-[420px] overflow-y-auto">
-            <div class="p-6 text-sm text-slate-500">Loading notices from data/notices.json...</div>
+            <div class="p-6 text-sm text-slate-500">Loading notices...</div>
           </div>
         </div>
 
@@ -251,7 +251,6 @@
 
     <!-- ==================== 2. ABOUT SCHOOL TAB ==================== -->
     <section id="tab-about" class="tab-panel">
-      <!-- About Hero Section -->
       <div class="bg-navy-900 text-white py-16 border-b border-navy-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Our Heritage &amp; Philosophy</span>
@@ -263,7 +262,6 @@
       </div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
-        <!-- Vision & Mission -->
         <div class="grid md:grid-cols-2 gap-8">
           <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
             <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center font-bold mb-4">01</div>
@@ -281,7 +279,6 @@
           </div>
         </div>
 
-        <!-- Campus Infrastructure -->
         <div>
           <h2 class="font-serif text-2xl font-bold text-navy-900 mb-6">Campus Facilities &amp; Infrastructure</h2>
           <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -304,7 +301,6 @@
           </div>
         </div>
 
-        <!-- Leadership Team -->
         <div class="bg-white rounded-2xl border border-slate-200 p-8">
           <h2 class="font-serif text-2xl font-bold text-navy-900 mb-6">School Leadership &amp; Administration</h2>
           <div class="grid sm:grid-cols-3 gap-6">
@@ -330,7 +326,6 @@
 
     <!-- ==================== 3. MANDATORY DISCLOSURES TAB ==================== -->
     <section id="tab-disclosures" class="tab-panel">
-      <!-- Mandatory Disclosures Hero Section -->
       <div class="bg-navy-900 text-white py-16 border-b border-navy-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <span class="text-xs font-bold uppercase tracking-widest text-gold-400">CBSE Appendix-IX Compliance</span>
@@ -342,7 +337,6 @@
       </div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
-        <!-- General Information Summary Table -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 font-serif font-bold text-lg text-navy-900">
             A. General School Information
@@ -360,12 +354,11 @@
           </div>
         </div>
 
-        <!-- PDF Documents Cards Grid -->
         <div>
           <h2 class="font-serif text-2xl font-bold text-navy-900 mb-2">B. Documents &amp; Information (Openable in PDF)</h2>
           <p class="text-sm text-slate-600 mb-6">Select any statutory certificate below to view or download the official PDF copy.</p>
           <div id="disclosureGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div class="p-6 text-sm text-slate-500">Loading mandatory disclosures from data/disclosures.json...</div>
+            <div class="p-6 text-sm text-slate-500">Loading mandatory disclosures...</div>
           </div>
         </div>
       </div>
@@ -373,7 +366,6 @@
 
     <!-- ==================== 4. ADMISSIONS TAB ==================== -->
     <section id="tab-admissions" class="tab-panel">
-      <!-- Admissions Hero Section -->
       <div class="bg-navy-900 text-white py-16 border-b border-navy-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Academic Session 2026–2027</span>
@@ -385,7 +377,6 @@
       </div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
-        <!-- 4-Step Process -->
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <div class="bg-white p-6 rounded-2xl border border-slate-200">
             <span class="text-xs font-bold px-2.5 py-1 rounded bg-navy-900 text-gold-400">STEP 1</span>
@@ -409,7 +400,6 @@
           </div>
         </div>
 
-        <!-- Eligibility + Inquiry Form -->
         <div class="grid lg:grid-cols-12 gap-8">
           <div class="lg:col-span-5 space-y-6">
             <div class="bg-white p-6 rounded-2xl border border-slate-200">
@@ -439,7 +429,6 @@
             </div>
           </div>
 
-          <!-- Interactive Admission Form -->
           <div class="lg:col-span-7 bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
             <h2 class="font-serif text-2xl font-bold text-navy-900 mb-1">Online Admission Registration</h2>
             <p class="text-xs text-slate-500 mb-6">Fill out the details below. Our Admissions Counselor will contact you within 24 working hours.</p>
@@ -501,7 +490,6 @@
 
     <!-- ==================== 5. GALLERY TAB ==================== -->
     <section id="tab-gallery" class="tab-panel">
-      <!-- Gallery Hero Section -->
       <div class="bg-navy-900 text-white py-16 border-b border-navy-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Campus Chronicles &amp; Media</span>
@@ -513,24 +501,22 @@
       </div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
-        <!-- PHOTO GALLERY SECTION (Event Widgets -> Full Photo Grid) -->
+        <!-- PHOTO GALLERY SECTION -->
         <div>
           <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
             <div>
               <h2 class="font-serif text-2xl font-bold text-navy-900">Photo Gallery — Event Albums</h2>
               <p id="gallerySubtext" class="text-sm text-slate-600 mt-1">Select an event widget to view all photos from that event.</p>
             </div>
-            <button id="backToEventsBtn" onclick="closeEventAlbum()" class="hidden px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold hover:bg-navy-800 transition flex items-center gap-2">
+            <button type="button" id="backToEventsBtn" onclick="closeEventAlbum()" class="hidden px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold hover:bg-navy-800 transition flex items-center gap-2">
               ← Back to All Events
             </button>
           </div>
 
-          <!-- Event Widgets Container -->
           <div id="eventWidgetsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div class="p-6 text-sm text-slate-500">Loading photo albums from data/gallery.json...</div>
+            <div class="p-6 text-sm text-slate-500">Loading photo albums...</div>
           </div>
 
-          <!-- Expanded Photos View (Shown normally when an event widget is clicked) -->
           <div id="eventPhotosView" class="hidden space-y-6">
             <div class="bg-white p-5 rounded-2xl border border-slate-200 flex flex-wrap items-center justify-between gap-4">
               <div>
@@ -543,14 +529,14 @@
           </div>
         </div>
 
-        <!-- VIDEO GALLERY SECTION (Links to YouTube) -->
+        <!-- VIDEO GALLERY SECTION -->
         <div class="pt-10 border-t border-slate-200">
           <div class="mb-6">
             <h2 class="font-serif text-2xl font-bold text-navy-900">Video Gallery — Campus Highlights</h2>
             <p class="text-sm text-slate-600 mt-1">Watch event highlights, campus tours, and student productions on our official YouTube channel.</p>
           </div>
           <div id="videoGalleryGrid" class="grid md:grid-cols-3 gap-6">
-            <div class="p-6 text-sm text-slate-500">Loading videos from data/gallery.json...</div>
+            <div class="p-6 text-sm text-slate-500">Loading videos...</div>
           </div>
         </div>
       </div>
@@ -570,11 +556,11 @@
       <div>
         <div class="font-bold text-white text-xs uppercase tracking-wider mb-3">Quick Navigation</div>
         <ul class="space-y-2 text-xs">
-          <li><button onclick="switchTab('home')" class="hover:text-gold-400">Home &amp; Notices</button></li>
-          <li><button onclick="switchTab('about')" class="hover:text-gold-400">About School</button></li>
-          <li><button onclick="switchTab('disclosures')" class="hover:text-gold-400">Mandatory Disclosures</button></li>
-          <li><button onclick="switchTab('admissions')" class="hover:text-gold-400">Admissions 2026-27</button></li>
-          <li><button onclick="switchTab('gallery')" class="hover:text-gold-400">Photo &amp; Video Gallery</button></li>
+          <li><button type="button" onclick="switchTab('home')" class="hover:text-gold-400">Home &amp; Notices</button></li>
+          <li><button type="button" onclick="switchTab('about')" class="hover:text-gold-400">About School</button></li>
+          <li><button type="button" onclick="switchTab('disclosures')" class="hover:text-gold-400">Mandatory Disclosures</button></li>
+          <li><button type="button" onclick="switchTab('admissions')" class="hover:text-gold-400">Admissions 2026-27</button></li>
+          <li><button type="button" onclick="switchTab('gallery')" class="hover:text-gold-400">Photo &amp; Video Gallery</button></li>
         </ul>
       </div>
       <div>
@@ -592,24 +578,24 @@
   </footer>
 
   <!-- NOTICE DETAIL MODAL -->
-  <div id="noticeModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl">
+  <div id="noticeModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeNoticeModal()">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <span id="modalNoticeBadge" class="text-xs font-bold px-2.5 py-0.5 rounded bg-navy-900 text-gold-400"></span>
-        <button onclick="closeNoticeModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+        <button type="button" onclick="closeNoticeModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
       </div>
       <h3 id="modalNoticeTitle" class="font-serif text-xl font-bold text-navy-900 mt-4"></h3>
       <div id="modalNoticeDate" class="text-xs text-slate-500 mt-1"></div>
       <p id="modalNoticeBody" class="text-sm text-slate-700 leading-relaxed mt-4"></p>
       <div class="mt-6 text-right">
-        <button onclick="closeNoticeModal()" class="px-5 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold">Close Circular</button>
+        <button type="button" onclick="closeNoticeModal()" class="px-5 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold">Close Circular</button>
       </div>
     </div>
   </div>
 
   <!-- PDF VIEWER MODAL FOR MANDATORY DISCLOSURES -->
-  <div id="pdfModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-4xl w-full h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+  <div id="pdfModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="closePdfModal()">
+    <div class="bg-white rounded-2xl max-w-4xl w-full h-[85vh] flex flex-col overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
       <div class="px-6 py-4 bg-navy-900 text-white flex items-center justify-between">
         <div>
           <div class="text-[11px] uppercase tracking-wider text-gold-400 font-bold">Mandatory Public Disclosure PDF</div>
@@ -619,7 +605,7 @@
           <a id="pdfDownloadLink" download="Disclosure.pdf" class="px-3.5 py-1.5 rounded-lg bg-gold-500 text-navy-950 font-bold text-xs hover:bg-gold-400 transition">
             Download PDF
           </a>
-          <button onclick="closePdfModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold">✕</button>
+          <button type="button" onclick="closePdfModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold">✕</button>
         </div>
       </div>
       <iframe id="pdfViewerFrame" class="w-full flex-grow bg-slate-200" title="Disclosure PDF Document"></iframe>
@@ -631,47 +617,57 @@
     <div class="max-w-4xl w-full text-center" onclick="event.stopPropagation()">
       <img id="lightboxImg" src="" alt="Event Photo" class="max-h-[78vh] mx-auto rounded-xl shadow-2xl object-contain" />
       <p id="lightboxCaption" class="text-white text-sm font-medium mt-3"></p>
-      <button onclick="closeLightbox()" class="mt-4 px-5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold">Close Photo</button>
+      <button type="button" onclick="closeLightbox()" class="mt-4 px-5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold">Close Photo</button>
     </div>
   </div>
 
   <script>
-    // ==================== STATELoaded FROM data/*.json ====================
+    // ==================== STATE ====================
     let NOTICES = [];
     let DISCLOSURES = [];
     let EVENT_ALBUMS = [];
     let YOUTUBE_VIDEOS = [];
 
-    // ==================== FETCH DYNAMIC JSON DATA ====================
-    async function loadSiteContent() {
+    // ==================== SAFE FETCH HELPER ====================
+    async function fetchJsonSafe(path) {
       try {
-        const [noticesRes, disclosuresRes, galleryRes] = await Promise.all([
-          fetch('./data/notices.json'),
-          fetch('./data/disclosures.json'),
-          fetch('./data/gallery.json')
-        ]);
-
-        if (noticesRes.ok) {
-          const noticesData = await noticesRes.json();
-          NOTICES = Array.isArray(noticesData)? noticesData : (noticesData.notices || []);
-        }
-        if (disclosuresRes.ok) {
-          const disclosuresData = await disclosuresRes.json();
-          DISCLOSURES = Array.isArray(disclosuresData)? disclosuresData : (disclosuresData.disclosures || []);
-        }
-        if (galleryRes.ok) {
-          const galleryData = await galleryRes.json();
-          EVENT_ALBUMS = galleryData.albums || [];
-          YOUTUBE_VIDEOS = galleryData.videos || [];
-        }
+        const res = await fetch(path, { cache: 'no-store' });
+        if (!res.ok) return null;
+        return await res.json();
       } catch (err) {
-        console.error('Error loading JSON data:', err);
+        console.error('Failed to load ' + path, err);
+        return null;
       }
+    }
+
+    async function loadSiteContent() {
+      const [noticesData, disclosuresData, galleryData] = await Promise.all([
+        fetchJsonSafe('./data/notices.json'),
+        fetchJsonSafe('./data/disclosures.json'),
+        fetchJsonSafe('./data/gallery.json')
+      ]);
+
+      if (noticesData) {
+        NOTICES = Array.isArray(noticesData) ? noticesData : (noticesData.notices || []);
+      }
+      if (disclosuresData) {
+        DISCLOSURES = Array.isArray(disclosuresData) ? disclosuresData : (disclosuresData.disclosures || []);
+      }
+      if (galleryData) {
+        EVENT_ALBUMS = galleryData.albums || [];
+        YOUTUBE_VIDEOS = galleryData.videos || [];
+      }
+
+      renderNotices('All');
+      renderDisclosures();
+      renderEventWidgets();
+      renderVideos();
+    }
 
     // ==================== TAB NAVIGATION ====================
     function switchTab(tabId) {
       document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
-      const target = document.getElementById(`tab-${tabId}`);
+      const target = document.getElementById('tab-' + tabId);
       if (target) target.classList.add('active');
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -702,34 +698,39 @@
     }
 
     // ==================== NOTICE BOARD ====================
-    function renderNotices(filter = 'All') {
+    function renderNotices(filter) {
       const container = document.getElementById('noticeList');
-      const filtered = filter === 'All' ? NOTICES : NOTICES.filter(n => n.category === filter);
+      const filtered = (!filter || filter === 'All') ? NOTICES : NOTICES.filter(n => n.category === filter);
 
       if (!filtered.length) {
-        container.innerHTML = `<div class="p-6 text-sm text-slate-500">No notices found in this category.</div>`;
+        container.innerHTML = '<div class="p-6 text-sm text-slate-500">No notices found in this category.</div>';
         return;
       }
 
-      container.innerHTML = filtered.map(n => `
-        <div onclick="openNoticeModal('${n.id}')" class="p-4 hover:bg-slate-50 rounded-xl cursor-pointer transition group">
-          <div class="flex items-center justify-between gap-2 text-xs mb-1">
-            <span class="px-2 py-0.5 rounded font-semibold ${
-              n.category === 'Exams' ? 'bg-amber-100 text-amber-800' :
-              n.category === 'Holidays' ? 'bg-emerald-100 text-emerald-800' :
-              'bg-blue-100 text-blue-800'
-            }">${n.category}</span>
-            <span class="text-slate-400">${n.date}</span>
+      container.innerHTML = filtered.map((n) => {
+        const idx = NOTICES.indexOf(n);
+        const badgeClass = n.category === 'Exams'
+          ? 'bg-amber-100 text-amber-800'
+          : n.category === 'Holidays'
+            ? 'bg-emerald-100 text-emerald-800'
+            : 'bg-blue-100 text-blue-800';
+
+        return `
+          <div onclick="openNoticeModal(${idx})" class="p-4 hover:bg-slate-50 rounded-xl cursor-pointer transition group">
+            <div class="flex items-center justify-between gap-2 text-xs mb-1">
+              <span class="px-2 py-0.5 rounded font-semibold ${badgeClass}">${n.category || 'General'}</span>
+              <span class="text-slate-400">${n.date || ''}</span>
+            </div>
+            <div class="font-bold text-navy-900 text-sm group-hover:text-gold-600 transition">${n.title || ''}</div>
+            <p class="text-xs text-slate-600 mt-1">${n.summary || ''}</p>
           </div>
-          <div class="font-bold text-navy-900 text-sm group-hover:text-gold-600 transition">${n.title}</div>
-          <p class="text-xs text-slate-600 mt-1">${n.summary}</p>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function filterNotices(category) {
       document.querySelectorAll('.notice-filter-btn').forEach(btn => {
-        if (btn.textContent === category) {
+        if (btn.textContent.trim() === category) {
           btn.classList.add('bg-navy-900', 'text-white');
           btn.classList.remove('bg-slate-200', 'text-slate-700');
         } else {
@@ -740,13 +741,13 @@
       renderNotices(category);
     }
 
-    function openNoticeModal(id) {
-      const notice = NOTICES.find(n => n.id === id);
+    function openNoticeModal(index) {
+      const notice = NOTICES[index];
       if (!notice) return;
-      document.getElementById('modalNoticeBadge').textContent = `${notice.category} • ${notice.id}`;
-      document.getElementById('modalNoticeTitle').textContent = notice.title;
-      document.getElementById('modalNoticeDate').textContent = `Published: ${notice.date}`;
-      document.getElementById('modalNoticeBody').textContent = notice.body;
+      document.getElementById('modalNoticeBadge').textContent = (notice.category || 'Notice') + (notice.id ? ' • ' + notice.id : '');
+      document.getElementById('modalNoticeTitle').textContent = notice.title || '';
+      document.getElementById('modalNoticeDate').textContent = 'Published: ' + (notice.date || '');
+      document.getElementById('modalNoticeBody').textContent = notice.body || notice.summary || '';
       document.getElementById('noticeModal').classList.remove('hidden');
     }
 
@@ -754,25 +755,25 @@
       document.getElementById('noticeModal').classList.add('hidden');
     }
 
-    // ==================== MANDATORY DISCLOSURES (REAL PDF OR GENERATED PDF) ====================
+    // ==================== MANDATORY DISCLOSURES ====================
     function renderDisclosures() {
       const grid = document.getElementById('disclosureGrid');
       if (!DISCLOSURES.length) {
-        grid.innerHTML = `<div class="p-6 text-sm text-slate-500">No disclosure documents available.</div>`;
+        grid.innerHTML = '<div class="p-6 text-sm text-slate-500">No disclosure documents available.</div>';
         return;
       }
 
       grid.innerHTML = DISCLOSURES.map((doc, idx) => `
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between shadow-xs hover:shadow-md transition">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition">
           <div>
             <div class="flex items-center justify-between text-xs mb-3">
-              <span class="px-2.5 py-1 rounded-md bg-red-50 text-red-700 font-bold border border-red-100">PDF • ${doc.code}</span>
-              <span class="text-slate-400">Updated: ${doc.updated}</span>
+              <span class="px-2.5 py-1 rounded-md bg-red-50 text-red-700 font-bold border border-red-100">PDF • ${doc.code || 'DOC'}</span>
+              <span class="text-slate-400">Updated: ${doc.updated || ''}</span>
             </div>
-            <h3 class="font-serif font-bold text-lg text-navy-900 leading-snug">${doc.title}</h3>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">${doc.description}</p>
+            <h3 class="font-serif font-bold text-lg text-navy-900 leading-snug">${doc.title || ''}</h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">${doc.description || ''}</p>
           </div>
-          <button onclick="openDisclosurePdf(${idx})" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
+          <button type="button" onclick="openDisclosurePdf(${idx})" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
             <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
@@ -786,19 +787,23 @@
       const item = DISCLOSURES[index];
       if (!item) return;
 
-      document.getElementById('pdfModalTitle').textContent = `${item.code}: ${item.title}`;
+      document.getElementById('pdfModalTitle').textContent = (item.code || 'DOC') + ': ' + (item.title || '');
+      const safeFilename = ((item.code || 'DOC') + '_' + (item.title || 'Disclosure')).replace(/[^a-zA-Z0-9]/g, '_') + '.pdf';
 
-      // If a real PDF path is set in disclosures.json (e.g., "./uploads/noc.pdf"), load it directly
       if (item.pdfUrl && item.pdfUrl.trim() !== '') {
         document.getElementById('pdfViewerFrame').src = item.pdfUrl;
         const dl = document.getElementById('pdfDownloadLink');
         dl.href = item.pdfUrl;
-        dl.download = `${item.code}_${item.title.replace(/[^a-zA-Z0-9]/g, '_')}.pdf`;
+        dl.download = safeFilename;
         document.getElementById('pdfModal').classList.remove('hidden');
         return;
       }
 
-      // Otherwise, generate an instant formatted PDF certificate using jsPDF
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        alert('PDF generator is still loading. Please try again in a moment.');
+        return;
+      }
+
       const { jsPDF } = window.jspdf;
       const pdf = new jsPDF();
 
@@ -817,9 +822,9 @@
       pdf.setTextColor(15, 28, 56);
       pdf.setFont('helvetica', 'bold');
       pdf.setFontSize(13);
-      pdf.text(`Document Reference: ${item.code}`, 20, 54);
+      pdf.text('Document Reference: ' + (item.code || 'DOC'), 20, 54);
       pdf.setFontSize(15);
-      const splitTitle = pdf.splitTextToSize(item.title, 170);
+      const splitTitle = pdf.splitTextToSize(item.title || '', 170);
       pdf.text(splitTitle, 20, 64);
 
       pdf.setDrawColor(212, 160, 36);
@@ -830,10 +835,10 @@
       pdf.setFontSize(11);
       pdf.setTextColor(50, 60, 75);
       const bodyText = [
-        `Last Verified & Updated: ${item.updated}`,
+        'Last Verified & Updated: ' + (item.updated || ''),
         '',
         'Document Summary:',
-        item.description,
+        item.description || '',
         '',
         'Certification Statement:',
         "This is to certify that the above statutory document of St. Xavier's Global Academy is valid, verified by the competent authority, and maintained in original at the Principal's Administrative Office for inspection by CBSE officials, parents, and stakeholders."
@@ -855,7 +860,7 @@
       document.getElementById('pdfViewerFrame').src = blobUrl;
       const dl = document.getElementById('pdfDownloadLink');
       dl.href = blobUrl;
-      dl.download = `${item.code}_${item.title.replace(/[^a-zA-Z0-9]/g, '_')}.pdf`;
+      dl.download = safeFilename;
       document.getElementById('pdfModal').classList.remove('hidden');
     }
 
@@ -868,75 +873,86 @@
     function submitAdmission(e) {
       e.preventDefault();
       const randomNum = Math.floor(100000 + Math.random() * 900000);
-      document.getElementById('refId').textContent = `SXGA-2026-${randomNum}`;
+      document.getElementById('refId').textContent = 'SXGA-2026-' + randomNum;
       document.getElementById('admissionSuccess').classList.remove('hidden');
       e.target.reset();
     }
 
-    // ==================== GALLERY (EVENT WIDGETS -> PHOTOS & YOUTUBE VIDEOS) ====================
+    // ==================== GALLERY ====================
+    let ACTIVE_ALBUM_INDEX = -1;
+
     function renderEventWidgets() {
       const grid = document.getElementById('eventWidgetsGrid');
       if (!EVENT_ALBUMS.length) {
-        grid.innerHTML = `<div class="p-6 text-sm text-slate-500">No photo albums published yet.</div>`;
+        grid.innerHTML = '<div class="p-6 text-sm text-slate-500">No photo albums published yet.</div>';
         return;
       }
 
-      grid.innerHTML = EVENT_ALBUMS.map(album => `
-        <div onclick="openEventAlbum('${album.id}')" class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl cursor-pointer transition flex flex-col">
-          <div class="relative h-52 overflow-hidden bg-slate-200">
-            <img src="${album.cover}" alt="${album.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute top-3 right-3 px-3 py-1 rounded-full bg-navy-950/85 text-gold-400 text-xs font-bold backdrop-blur-xs">
-              ${album.photos.length} Photos
+      grid.innerHTML = EVENT_ALBUMS.map((album, idx) => {
+        const photoCount = (album.photos || []).length;
+        return `
+          <div onclick="openEventAlbum(${idx})" class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl cursor-pointer transition flex flex-col">
+            <div class="relative h-52 overflow-hidden bg-slate-200">
+              <img src="${album.cover || ''}" alt="${album.title || 'Event'}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <div class="absolute top-3 right-3 px-3 py-1 rounded-full bg-navy-950/85 text-gold-400 text-xs font-bold">
+                ${photoCount} Photos
+              </div>
+            </div>
+            <div class="p-5 flex-grow flex flex-col justify-between">
+              <div>
+                <div class="text-xs text-slate-400 font-medium">${album.date || ''} • ${album.location || ''}</div>
+                <h3 class="font-serif text-lg font-bold text-navy-900 mt-1 group-hover:text-gold-600 transition">${album.title || ''}</h3>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">${album.description || ''}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-bold text-navy-900 flex items-center justify-between">
+                <span>Click to open event photos</span>
+                <span class="group-hover:translate-x-1 transition">→</span>
+              </div>
             </div>
           </div>
-          <div class="p-5 flex-grow flex flex-col justify-between">
-            <div>
-              <div class="text-xs text-slate-400 font-medium">${album.date} • ${album.location}</div>
-              <h3 class="font-serif text-lg font-bold text-navy-900 mt-1 group-hover:text-gold-600 transition">${album.title}</h3>
-              <p class="text-xs text-slate-600 mt-2 leading-relaxed">${album.description}</p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-slate-100 text-xs font-bold text-navy-900 flex items-center justify-between">
-              <span>Click to open event photos</span>
-              <span class="group-hover:translate-x-1 transition">→</span>
-            </div>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
-    function openEventAlbum(albumId) {
-      const album = EVENT_ALBUMS.find(a => a.id === albumId);
+    function openEventAlbum(albumIndex) {
+      const album = EVENT_ALBUMS[albumIndex];
       if (!album) return;
+      ACTIVE_ALBUM_INDEX = albumIndex;
 
+      const photos = album.photos || [];
       document.getElementById('eventWidgetsGrid').classList.add('hidden');
       document.getElementById('eventPhotosView').classList.remove('hidden');
       document.getElementById('backToEventsBtn').classList.remove('hidden');
-      document.getElementById('gallerySubtext').textContent = `Viewing all photographs from ${album.title}`;
+      document.getElementById('gallerySubtext').textContent = 'Viewing all photographs from ' + (album.title || '');
 
-      document.getElementById('activeEventTitle').textContent = album.title;
-      document.getElementById('activeEventMeta').textContent = `${album.date} • ${album.location} — ${album.description}`;
-      document.getElementById('activeEventCount').textContent = `${album.photos.length} Photographs`;
+      document.getElementById('activeEventTitle').textContent = album.title || '';
+      document.getElementById('activeEventMeta').textContent = (album.date || '') + ' • ' + (album.location || '') + ' — ' + (album.description || '');
+      document.getElementById('activeEventCount').textContent = photos.length + ' Photographs';
 
-      document.getElementById('activeEventPhotosGrid').innerHTML = album.photos.map(photo => `
-        <div onclick="openLightbox('${photo.url}', '${photo.caption.replace(/'/g, "\\'")}')" class="group bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md cursor-pointer transition">
+      document.getElementById('activeEventPhotosGrid').innerHTML = photos.map((photo, pIdx) => `
+        <div onclick="openLightbox(${pIdx})" class="group bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md cursor-pointer transition">
           <div class="h-48 overflow-hidden bg-slate-100">
-            <img src="${photo.url}" alt="${photo.caption}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <img src="${photo.url || ''}" alt="${photo.caption || 'Event Photo'}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
           </div>
-          <div class="p-3 text-xs font-medium text-slate-700">${photo.caption}</div>
+          <div class="p-3 text-xs font-medium text-slate-700">${photo.caption || ''}</div>
         </div>
       `).join('');
     }
 
     function closeEventAlbum() {
+      ACTIVE_ALBUM_INDEX = -1;
       document.getElementById('eventPhotosView').classList.add('hidden');
       document.getElementById('backToEventsBtn').classList.add('hidden');
       document.getElementById('eventWidgetsGrid').classList.remove('hidden');
       document.getElementById('gallerySubtext').textContent = 'Select an event widget to view all photos from that event.';
     }
 
-    function openLightbox(url, caption) {
-      document.getElementById('lightboxImg').src = url;
-      document.getElementById('lightboxCaption').textContent = caption;
+    function openLightbox(photoIndex) {
+      const album = EVENT_ALBUMS[ACTIVE_ALBUM_INDEX];
+      if (!album || !album.photos || !album.photos[photoIndex]) return;
+      const photo = album.photos[photoIndex];
+      document.getElementById('lightboxImg').src = photo.url || '';
+      document.getElementById('lightboxCaption').textContent = photo.caption || '';
       document.getElementById('photoLightbox').classList.remove('hidden');
     }
 
@@ -947,25 +963,25 @@
     function renderVideos() {
       const grid = document.getElementById('videoGalleryGrid');
       if (!YOUTUBE_VIDEOS.length) {
-        grid.innerHTML = `<div class="p-6 text-sm text-slate-500">No videos published yet.</div>`;
+        grid.innerHTML = '<div class="p-6 text-sm text-slate-500">No videos published yet.</div>';
         return;
       }
 
       grid.innerHTML = YOUTUBE_VIDEOS.map(v => `
-        <a href="${v.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg transition flex flex-col">
+        <a href="${v.youtubeUrl || '#'}" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
           <div class="relative h-48 overflow-hidden bg-navy-950">
-            <img src="${v.thumbnail}" alt="${v.title}" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition duration-500" />
+            <img src="${v.thumbnail || ''}" alt="${v.title || 'Video'}" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition duration-500" />
             <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
               <div class="w-14 h-14 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition">
                 <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
               </div>
             </div>
-            <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-black/80 text-white text-[11px] font-mono">${v.duration}</span>
+            <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-black/80 text-white text-[11px] font-mono">${v.duration || ''}</span>
           </div>
           <div class="p-5 flex-grow flex flex-col justify-between">
             <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-red-600">${v.category} • YouTube</span>
-              <h3 class="font-bold text-navy-900 text-sm mt-1 group-hover:text-red-600 transition">${v.title}</h3>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-red-600">${v.category || 'Campus'} • YouTube</span>
+              <h3 class="font-bold text-navy-900 text-sm mt-1 group-hover:text-red-600 transition">${v.title || ''}</h3>
             </div>
             <div class="mt-4 text-xs font-semibold text-slate-500 flex items-center gap-1">
               Watch on YouTube ↗
@@ -976,8 +992,10 @@
     }
 
     // ==================== INITIALIZE ====================
-    switchTab('home');
-    loadSiteContent();
+    document.addEventListener('DOMContentLoaded', () => {
+      switchTab('home');
+      loadSiteContent();
+    });
   </script>
 </body>
 </html>
